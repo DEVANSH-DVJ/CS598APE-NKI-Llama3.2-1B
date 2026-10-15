@@ -1,0 +1,16 @@
+# Neuron SDK 2.28.1, the last release whose vLLM plugin supports trn1, plus test and format tools.
+--extra-index-url https://download.pytorch.org/whl/cpu
+--extra-index-url https://pip.repos.neuron.amazonaws.com
+torch==2.9.0+cpu
+torchvision==0.24.0+cpu
+torchaudio==2.9.0+cpu
+torch-neuronx==2.9.0.2.12.22436
+neuronx-cc==2.23.6484.0
+libneuronxla==2.2.15515.0
+neuronx-distributed==0.17.26814
+neuronx-distributed-inference==0.8.16251
+nki==0.2.0
+transformers==4.57.6
+vllm-neuron @ git+https://github.com/vllm-project/vllm-neuron.git@0.4.1
+pytest==8.4.2
+ruff==0.17.0

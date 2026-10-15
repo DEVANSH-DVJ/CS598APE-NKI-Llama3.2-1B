@@ -1,0 +1,13 @@
+operator,wall_us,share
+mlp,16109.93,0.294
+unresolved (outlined),13821.91,0.2523
+qkv_rope,6524.61,0.1191
+sampling,5492.92,0.1003
+collective,5426.51,0.099
+dma/sync wait,2865.36,0.0523
+attention,1747.72,0.0319
+unattributed,1726.53,0.0315
+other,395.41,0.0072
+embedding,395.04,0.0072
+rmsnorm,162.18,0.003
+o_proj,118.26,0.0022

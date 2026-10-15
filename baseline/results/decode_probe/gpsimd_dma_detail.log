@@ -1,0 +1,57 @@
+== b1_s32768_tp2
+n 3869
+    4.25 ms      1  hlo='%dot.118 = dot(%reshape.1169, %reshape.3359)' bir='I-17907-4' layer='NeuronLlamaForCausalLM[.1][0]/NeuronLlamaModel[.2][1]/get_mo'
+    4.21 ms      1  hlo='%dot.119 = dot(%reshape.1099, %transpose.3137)' bir='I-17904-0' layer='NeuronLlamaForCausalLM[.1][0]/NeuronLlamaModel[.2][1]/get_mo'
+    4.18 ms      1  hlo='' bir='I-19917-127' layer='Unknown'
+    3.79 ms      1  hlo='' bir='I-19917-126' layer='Unknown'
+    3.79 ms      1  hlo='' bir='I-19957-127' layer='Unknown'
+    3.75 ms      1  hlo='' bir='I-19917-125' layer='Unknown'
+    3.71 ms      1  hlo='' bir='I-19917-124' layer='Unknown'
+    3.67 ms      1  hlo='' bir='I-19917-123' layer='Unknown'
+    3.66 ms      1  hlo='' bir='I-19757-107' layer='Unknown'
+    3.62 ms      1  hlo='' bir='I-19917-122' layer='Unknown'
+    3.62 ms      1  hlo='' bir='I-19757-106' layer='Unknown'
+    3.59 ms      1  hlo='%dot.140 = dot(%reshape.1380, %reshape.3971)' bir='I-18253-4' layer='NeuronLlamaForCausalLM[.1][0]/NeuronLlamaModel[.2][1]/get_mo'
+{'hlo_name': '%gather.42 = gather(%p36, %reshape.1908)', 'hlo_attrs': '[{"op_type":"aten__index_select","source_file":"/home/yikang/miniconda3/envs/neuron228/lib/python3.12/site-packages/neuronx_distributed_inference/models/model_base.py","source_line":"1291"}]', 'operands': ' semaphore=24 sem_increment=16 src_elem_size=4 dst_elem_size=4 src_pattern=[1,1][1,1] dst_pattern=[1,1][1,1] src_table_offset_imm=0x0 src_table_index=0 src_shape_reg=0 dst_addr_imm=0xfffc082f7f8 dst_shape_reg=0 compute_op=NONE ', 'bir_instruction_name': 'I-16036-0', 'fully_qualified_subgraph': '/sg00', 'duration': '9', 'evt_wait_time': '7', 'subgroup': 'GpSimd', 'engine_instance_idx': '0'}
+{'hlo_name': '', 'hlo_attrs': '[]', 'operands': ' semaphore=25 sem_increment=16 src_elem_size=512 dst_elem_size=512 src_pattern=[512,1][128,1] dst_pattern=[262144,1][128,1] src_table_offset_imm=0x10000 src_table_index=1 src_shape_reg=0 dst_addr_imm=0xfffc002f200 dst_shape_reg=0 compute_op=NONE ', 'bir_instruction_name': 'I-19494-1', 'fully_qualified_subgraph': '/sg00', 'duration': '16', 'evt_wait_time': '7', 'subgroup': 'GpSimd', 'engine_instance_idx': '0'}
+{'hlo_name': '', 'hlo_attrs': '[]', 'operands': 'S[24] (qGpSimdDynamic)>=1952 semaphore=24 sem_increment=16 src_elem_size=128 dst_elem_size=128 src_pattern=[16384,128][8,128] dst_pattern=[128,262144][8,128] src_table_offset_imm=0xd00000 src_table_index=122 src_shape_reg=0 dst_addr_imm=0xfffc0025000 dst_shape_reg=0 compute_op=NONE ', 'bir_instruction_name': 'I-19877-35', 'fully_qualified_subgraph': '/sg00', 'duration': '489', 'evt_wait_time': '7', 'subgroup': 'GpSimd', 'engine_instance_idx': '0'}
+duration ns p10/p50/p90/max [16, 159, 942] 4251
+span ms 16.208532
+== b4_s8192_tp2_instruction512
+n 9987
+    5.82 ms      1  hlo='' bir='I-21738-483' layer='Unknown'
+    5.82 ms      1  hlo='' bir='I-21738-480' layer='Unknown'
+    5.82 ms      1  hlo='' bir='I-21738-481' layer='Unknown'
+    5.82 ms      1  hlo='' bir='I-21738-482' layer='Unknown'
+    5.79 ms      1  hlo='' bir='I-21453-347' layer='Unknown'
+    5.79 ms      1  hlo='' bir='I-21453-338' layer='Unknown'
+    5.79 ms      1  hlo='' bir='I-21453-345' layer='Unknown'
+    5.79 ms      1  hlo='' bir='I-21453-346' layer='Unknown'
+    5.79 ms      1  hlo='' bir='I-21453-339' layer='Unknown'
+    5.79 ms      1  hlo='' bir='I-21453-344' layer='Unknown'
+    5.70 ms      1  hlo='' bir='I-21738-500' layer='Unknown'
+    5.64 ms      1  hlo='' bir='I-21453-340' layer='Unknown'
+{'hlo_name': '%gather.46 = gather(%p36, %reshape.1875)', 'hlo_attrs': '[{"op_type":"aten__index_select","source_file":"/home/ubuntu/yikang/venv-sdk228/lib/python3.12/site-packages/neuronx_distributed_inference/models/model_base.py","source_line":"1291"}]', 'operands': ' semaphore=24 sem_increment=16 src_elem_size=16 dst_elem_size=16 src_pattern=[1,1][1,1] dst_pattern=[1,1][1,1] src_table_offset_imm=0x0 src_table_index=0 src_shape_reg=0 dst_addr_imm=0xfffc0805b98 dst_shape_reg=0 compute_op=NONE ', 'bir_instruction_name': 'I-17681-0', 'fully_qualified_subgraph': '/sg00', 'duration': '1', 'evt_wait_time': '7', 'subgroup': 'GpSimd', 'engine_instance_idx': '0'}
+{'hlo_name': '', 'hlo_attrs': '[]', 'operands': ' semaphore=25 sem_increment=16 src_elem_size=512 dst_elem_size=512 src_pattern=[512,1][64,1] dst_pattern=[262144,1][64,1] src_table_offset_imm=0x0 src_table_index=1 src_shape_reg=0 dst_addr_imm=0xfffc10059a8 dst_shape_reg=0 compute_op=NONE ', 'bir_instruction_name': 'I-21439-0', 'fully_qualified_subgraph': '/sg00', 'duration': '1', 'evt_wait_time': '7', 'subgroup': 'GpSimd', 'engine_instance_idx': '0'}
+{'hlo_name': '', 'hlo_attrs': '[]', 'operands': 'S[25] (qGpSimdDynamic)>=5056 semaphore=25 sem_increment=16 src_elem_size=128 dst_elem_size=128 src_pattern=[65536,128][2,128] dst_pattern=[128,262144][2,128] src_table_offset_imm=0xee4000 src_table_index=110 src_shape_reg=0 dst_addr_imm=0xfffc000fe88 dst_shape_reg=0 compute_op=NONE ', 'bir_instruction_name': 'I-21778-254', 'fully_qualified_subgraph': '/sg00', 'duration': '4277', 'evt_wait_time': '1', 'subgroup': 'GpSimd', 'engine_instance_idx': '0'}
+duration ns p10/p50/p90/max [45, 4447, 5225] 5821
+span ms 17.203912
+== b1_s8192_tp2_instruction512
+n 1683
+    0.73 ms      1  hlo='%dot.182 = dot(%reshape.1739, %transpose.4970)' bir='I-19245-181' layer='NeuronLlamaForCausalLM[.1][0]/NeuronLlamaModel[.2][1]/aten._'
+    0.68 ms      1  hlo='%dot.3 = dot(%reshape.9, %transpose.106)' bir='I-16453-0' layer='NeuronLlamaForCausalLM[.1][0]/NeuronLlamaModel[.2][1]/get_mo'
+    0.65 ms      1  hlo='%dot.182 = dot(%reshape.1739, %transpose.4970)' bir='I-19245-34' layer='NeuronLlamaForCausalLM[.1][0]/NeuronLlamaModel[.2][1]/aten._'
+    0.62 ms      1  hlo='%dot.182 = dot(%reshape.1739, %transpose.4970)' bir='I-19245-32' layer='NeuronLlamaForCausalLM[.1][0]/NeuronLlamaModel[.2][1]/aten._'
+    0.59 ms      1  hlo='%dot.182 = dot(%reshape.1739, %transpose.4970)' bir='I-19245-33' layer='NeuronLlamaForCausalLM[.1][0]/NeuronLlamaModel[.2][1]/aten._'
+    0.56 ms      1  hlo='%dot.182 = dot(%reshape.1739, %transpose.4970)' bir='I-19245-35' layer='NeuronLlamaForCausalLM[.1][0]/NeuronLlamaModel[.2][1]/aten._'
+    0.53 ms      1  hlo='%dot.182 = dot(%reshape.1739, %transpose.4970)' bir='I-19245-30' layer='NeuronLlamaForCausalLM[.1][0]/NeuronLlamaModel[.2][1]/aten._'
+    0.51 ms      1  hlo='%dot.182 = dot(%reshape.1739, %transpose.4970)' bir='I-19245-28' layer='NeuronLlamaForCausalLM[.1][0]/NeuronLlamaModel[.2][1]/aten._'
+    0.49 ms      1  hlo='%dot.111 = dot(%reshape.1088, %transpose.3106)' bir='I-18161-14' layer='NeuronLlamaForCausalLM[.1][0]/NeuronLlamaModel[.2][1]/get_mo'
+    0.48 ms      1  hlo='%custom-call.101 = custom-call(%convert.4673, %p174, %constant.36)' bir='I-19060-0' layer='NeuronLlamaForCausalLM[.1][0]/NeuronLlamaModel[.2][1]/get_mo'
+    0.48 ms      1  hlo='%dot.182 = dot(%reshape.1739, %transpose.4970)' bir='I-19245-180' layer='NeuronLlamaForCausalLM[.1][0]/NeuronLlamaModel[.2][1]/aten._'
+    0.48 ms      1  hlo='%dot.182 = dot(%reshape.1739, %transpose.4970)' bir='I-19245-29' layer='NeuronLlamaForCausalLM[.1][0]/NeuronLlamaModel[.2][1]/aten._'
+{'hlo_name': '%gather.42 = gather(%p36, %reshape.1908)', 'hlo_attrs': '[{"op_type":"aten__index_select","source_file":"/home/ubuntu/yikang/venv-sdk228/lib/python3.12/site-packages/neuronx_distributed_inference/models/model_base.py","source_line":"1291"}]', 'operands': ' semaphore=24 sem_increment=16 src_elem_size=4 dst_elem_size=4 src_pattern=[1,1][1,1] dst_pattern=[1,1][1,1] src_table_offset_imm=0x0 src_table_index=0 src_shape_reg=0 dst_addr_imm=0xfffc082f7f8 dst_shape_reg=0 compute_op=NONE ', 'bir_instruction_name': 'I-16389-0', 'fully_qualified_subgraph': '/sg00', 'duration': '14', 'evt_wait_time': '7', 'subgroup': 'GpSimd', 'engine_instance_idx': '0'}
+{'hlo_name': '%custom-call.55 = custom-call(%convert.61, %p39, %constant.36)', 'hlo_attrs': '[{"op_type":"xla___op_RmsNormForwardImpl","source_file":"/home/ubuntu/yikang/venv-sdk228/lib/python3.12/site-packages/torch/nn/modules/module.py","source_line":"1775"}]', 'operands': ' semaphore=25 sem_increment=16 src_elem_size=32 dst_elem_size=64 src_pattern=[32,1][128,1] dst_pattern=[262144,1][128,1] src_table_offset_imm=0x0 src_table_index=1 src_shape_reg=0 dst_addr_imm=0xfffc0006c88 dst_shape_reg=0 in_dtype=bfloat16 out_dtype=fp32 compute_op=NONE ', 'bir_instruction_name': 'I-16397-0', 'fully_qualified_subgraph': '/sg00', 'duration': '19', 'evt_wait_time': '2', 'subgroup': 'GpSimd', 'engine_instance_idx': '0'}
+{'hlo_name': '%dot.134 = dot(%reshape.1295, %transpose.3696)', 'hlo_attrs': '[{"op_type":"aten__einsum","source_file":"/home/ubuntu/yikang/venv-sdk228/lib/python3.12/site-packages/torch/nn/modules/module.py","source_line":"1786"}]', 'operands': 'S[39] (qGpSimdDynamic)>=848 semaphore=39 sem_increment=16 src_elem_size=8192 dst_elem_size=8192 src_pattern=[8192,1][128,1] dst_pattern=[262144,1][128,1] src_table_offset_imm=0x900000 src_table_index=154 src_shape_reg=0 dst_addr_imm=0xfffc001bfc0 dst_shape_reg=0 compute_op=NONE ', 'bir_instruction_name': 'I-18512-9', 'fully_qualified_subgraph': '/sg00', 'duration': '74', 'evt_wait_time': '7', 'subgroup': 'GpSimd', 'engine_instance_idx': '0'}
+duration ns p10/p50/p90/max [15, 17, 161] 726
+span ms 12.372302

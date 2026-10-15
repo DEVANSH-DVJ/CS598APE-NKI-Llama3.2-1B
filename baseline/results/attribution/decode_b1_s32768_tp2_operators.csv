@@ -1,0 +1,15 @@
+operator,wall_us,share
+sampling,5799.45,0.3576
+dma/sync wait,3179.35,0.196
+attention,2532.51,0.1561
+unattributed,2160.68,0.1332
+mlp_gate_up_act,658.3,0.0406
+lm_head,491.18,0.0303
+mlp_down,365.36,0.0225
+qkv_rope,352.73,0.0217
+collective,250.73,0.0155
+other,206.02,0.0127
+o_proj,163.35,0.0101
+rmsnorm,46.8,0.0029
+kv_update,12.53,0.0008
+embedding,0.01,0.0

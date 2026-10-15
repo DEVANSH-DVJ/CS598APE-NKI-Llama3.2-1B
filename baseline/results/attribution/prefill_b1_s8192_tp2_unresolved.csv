@@ -1,0 +1,15 @@
+category,layer,source,source_text,busy_us,n_instr
+unresolved (outlined),Unknown,/home/ubuntu/yikang/venv-sdk228/lib/python3.12/site-packages/torch/nn/modules/module.py:1786,"return forward_call(*args, **kwargs)",67793.47,308682
+unresolved (outlined),Unknown,/home/ubuntu/yikang/venv-sdk228/lib/python3.12/site-packages/torch/nn/modules/module.py:1775,"return self._call_impl(*args, **kwargs)",52283.56,216587
+unresolved (outlined),Unknown,/home/ubuntu/yikang/venv-sdk228/lib/python3.12/site-packages/torch_neuronx/experimental/profiler/v2_x/custom_op_name.py:603,"return f(*args, **kwargs)",28073.65,89141
+unattributed,Unknown,,,18973.4,108496
+unresolved (outlined),Unknown,/home/ubuntu/yikang/venv-sdk228/lib/python3.12/site-packages/neuronx_distributed_inference/models/model_base.py:1389,layer_outputs = decoder_layer(,3072.8,4708
+other,aten__mul.52/aten__mul_multiply.33,/home/ubuntu/yikang/venv-sdk228/lib/python3.12/site-packages/torch_neuronx/experimental/profiler/v2_x/custom_op_name.py:603,"return f(*args, **kwargs)",2889.55,11742
+other,aten__mul.55/aten__mul_multiply.32,/home/ubuntu/yikang/venv-sdk228/lib/python3.12/site-packages/torch_neuronx/experimental/profiler/v2_x/custom_op_name.py:603,"return f(*args, **kwargs)",436.03,1762
+other,,,,407.45,2288
+other,aten__mul.56/aten__mul_multiply.116,/home/ubuntu/yikang/venv-sdk228/lib/python3.12/site-packages/torch_neuronx/experimental/profiler/v2_x/custom_op_name.py:603,"return f(*args, **kwargs)",239.02,824
+other,aten__mul.53/aten__mul_multiply.157,/home/ubuntu/yikang/venv-sdk228/lib/python3.12/site-packages/torch_neuronx/experimental/profiler/v2_x/custom_op_name.py:603,"return f(*args, **kwargs)",235.79,203
+unresolved (outlined),Unknown,/home/ubuntu/yikang/venv-sdk228/lib/python3.12/site-packages/torch_neuronx/experimental/profiler/v2_x/custom_op_name.py:1775,,38.12,158
+unresolved (outlined),Unknown,/home/ubuntu/yikang/venv-sdk228/lib/python3.12/site-packages/neuronx_distributed_inference/models/model_base.py:1288,,22.64,95
+unresolved (outlined),Unknown,/home/ubuntu/yikang/venv-sdk228/lib/python3.12/site-packages/torch_neuronx/experimental/profiler/v2_x/custom_op_name.py:406,,1.34,6
+unresolved (outlined),Unknown,/home/ubuntu/yikang/venv-sdk228/lib/python3.12/site-packages/torch_neuronx/experimental/profiler/v2_x/custom_op_name.py:462,,1.34,6

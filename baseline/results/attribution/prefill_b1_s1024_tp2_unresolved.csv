@@ -1,0 +1,14 @@
+category,layer,source,source_text,busy_us,n_instr
+unresolved (outlined),Unknown,/home/ubuntu/yikang/venv-sdk228/lib/python3.12/site-packages/torch/nn/modules/module.py:1786,"return forward_call(*args, **kwargs)",11844.62,42101
+unresolved (outlined),Unknown,/home/ubuntu/yikang/venv-sdk228/lib/python3.12/site-packages/torch_neuronx/experimental/profiler/v2_x/custom_op_name.py:603,"return f(*args, **kwargs)",8583.85,18354
+unresolved (outlined),Unknown,/home/ubuntu/yikang/venv-sdk228/lib/python3.12/site-packages/torch/nn/modules/module.py:1775,"return self._call_impl(*args, **kwargs)",6958.34,17511
+unattributed,Unknown,,,3953.39,15039
+other,aten__mul.55/aten__mul_multiply.32,/home/ubuntu/yikang/venv-sdk228/lib/python3.12/site-packages/torch_neuronx/experimental/profiler/v2_x/custom_op_name.py:603,"return f(*args, **kwargs)",1070.08,4231
+unresolved (outlined),Unknown,/home/ubuntu/yikang/venv-sdk228/lib/python3.12/site-packages/neuronx_distributed_inference/models/model_base.py:1389,layer_outputs = decoder_layer(,341.17,512
+unresolved (outlined),,/home/ubuntu/yikang/venv-sdk228/lib/python3.12/site-packages/torch_neuronx/experimental/profiler/v2_x/custom_op_name.py:603,"return f(*args, **kwargs)",187.31,495
+unresolved (outlined),,/home/ubuntu/yikang/venv-sdk228/lib/python3.12/site-packages/torch/nn/modules/module.py:1786,"return forward_call(*args, **kwargs)",121.19,501
+other,,,,114.47,400
+other,aten__add.193,/home/ubuntu/yikang/venv-sdk228/lib/python3.12/site-packages/neuronx_distributed_inference/modules/generation/sampling.py:406,"top_k_logits_values, top_k_logits_indices = self._top_k_masked(",72.89,9
+other,aten__add.193,,,61.23,355
+other,aten__mul.53/aten__mul_multiply.165,/home/ubuntu/yikang/venv-sdk228/lib/python3.12/site-packages/torch_neuronx/experimental/profiler/v2_x/custom_op_name.py:603,"return f(*args, **kwargs)",29.99,78
+other,aten__mul.56/aten__mul_multiply.124,/home/ubuntu/yikang/venv-sdk228/lib/python3.12/site-packages/torch_neuronx/experimental/profiler/v2_x/custom_op_name.py:603,"return f(*args, **kwargs)",8.91,9

@@ -1,0 +1,61 @@
+category,layer,source,source_text,busy_us,n_instr
+unattributed,Unknown,,,13413.42,72257
+other,NeuronLlamaForCausalLM[.1][0],,,2336.43,16125
+other,aten__mul.167/aten__mul_multiply.2458,/home/yikang/miniconda3/envs/neuron228/lib/python3.12/site-packages/neuronx_distributed_inference/models/llama/modeling_llama.py:1288,"hidden_states, _ = mlp(",335.74,512
+other,aten__mul.77/aten__mul_multiply.608,/home/yikang/miniconda3/envs/neuron228/lib/python3.12/site-packages/neuronx_distributed_inference/models/llama/modeling_llama.py:1288,"hidden_states, _ = mlp(",335.52,512
+other,aten__mul.113/aten__mul_multiply.1348,/home/yikang/miniconda3/envs/neuron228/lib/python3.12/site-packages/neuronx_distributed_inference/models/llama/modeling_llama.py:1288,"hidden_states, _ = mlp(",335.5,512
+other,aten__mul.104/aten__mul_multiply.1163,/home/yikang/miniconda3/envs/neuron228/lib/python3.12/site-packages/neuronx_distributed_inference/models/llama/modeling_llama.py:1288,"hidden_states, _ = mlp(",335.48,512
+other,aten__mul.158/aten__mul_multiply.2273,/home/yikang/miniconda3/envs/neuron228/lib/python3.12/site-packages/neuronx_distributed_inference/models/llama/modeling_llama.py:1288,"hidden_states, _ = mlp(",335.41,512
+other,aten__mul.185/aten__mul_multiply.2828,/home/yikang/miniconda3/envs/neuron228/lib/python3.12/site-packages/neuronx_distributed_inference/models/llama/modeling_llama.py:1288,"hidden_states, _ = mlp(",335.41,512
+other,aten__mul.131/aten__mul_multiply.1718,/home/yikang/miniconda3/envs/neuron228/lib/python3.12/site-packages/neuronx_distributed_inference/models/llama/modeling_llama.py:1288,"hidden_states, _ = mlp(",335.14,512
+other,aten__mul.59/aten__mul_multiply.238,/home/yikang/miniconda3/envs/neuron228/lib/python3.12/site-packages/neuronx_distributed_inference/models/llama/modeling_llama.py:1288,"hidden_states, _ = mlp(",334.33,512
+other,aten__mul.122/aten__mul_multiply.1533,/home/yikang/miniconda3/envs/neuron228/lib/python3.12/site-packages/neuronx_distributed_inference/models/llama/modeling_llama.py:1288,"hidden_states, _ = mlp(",334.16,512
+other,aten__mul.149/aten__mul_multiply.2088,/home/yikang/miniconda3/envs/neuron228/lib/python3.12/site-packages/neuronx_distributed_inference/models/llama/modeling_llama.py:1288,"hidden_states, _ = mlp(",334.12,512
+other,aten__mul.68/aten__mul_multiply.423,/home/yikang/miniconda3/envs/neuron228/lib/python3.12/site-packages/neuronx_distributed_inference/models/llama/modeling_llama.py:1288,"hidden_states, _ = mlp(",333.46,512
+other,aten__mul.176/aten__mul_multiply.2643,/home/yikang/miniconda3/envs/neuron228/lib/python3.12/site-packages/neuronx_distributed_inference/models/llama/modeling_llama.py:1288,"hidden_states, _ = mlp(",333.16,512
+other,aten__mul.194/aten__mul_multiply.3013,/home/yikang/miniconda3/envs/neuron228/lib/python3.12/site-packages/neuronx_distributed_inference/models/llama/modeling_llama.py:1288,"hidden_states, _ = mlp(",332.73,512
+other,aten__mul.95/aten__mul_multiply.978,/home/yikang/miniconda3/envs/neuron228/lib/python3.12/site-packages/neuronx_distributed_inference/models/llama/modeling_llama.py:1288,"hidden_states, _ = mlp(",332.64,512
+other,aten__mul.86/aten__mul_multiply.793,/home/yikang/miniconda3/envs/neuron228/lib/python3.12/site-packages/neuronx_distributed_inference/models/llama/modeling_llama.py:1288,"hidden_states, _ = mlp(",332.55,512
+other,aten__mul.140/aten__mul_multiply.1903,/home/yikang/miniconda3/envs/neuron228/lib/python3.12/site-packages/neuronx_distributed_inference/models/llama/modeling_llama.py:1288,"hidden_states, _ = mlp(",332.4,512
+other,aten__mul.61/aten__mul_multiply.350,/home/yikang/miniconda3/envs/neuron228/lib/python3.12/site-packages/torch_neuronx/experimental/profiler/v2_x/custom_op_name.py:603,"return f(*args, **kwargs)",320.09,256
+other,aten__mul.79/aten__mul_multiply.720,/home/yikang/miniconda3/envs/neuron228/lib/python3.12/site-packages/torch_neuronx/experimental/profiler/v2_x/custom_op_name.py:603,"return f(*args, **kwargs)",319.93,256
+other,aten__mul.106/aten__mul_multiply.1275,/home/yikang/miniconda3/envs/neuron228/lib/python3.12/site-packages/torch_neuronx/experimental/profiler/v2_x/custom_op_name.py:603,"return f(*args, **kwargs)",318.83,256
+other,aten__mul.97/aten__mul_multiply.1090,/home/yikang/miniconda3/envs/neuron228/lib/python3.12/site-packages/torch_neuronx/experimental/profiler/v2_x/custom_op_name.py:603,"return f(*args, **kwargs)",317.93,256
+other,aten__mul.88/aten__mul_multiply.905,/home/yikang/miniconda3/envs/neuron228/lib/python3.12/site-packages/torch_neuronx/experimental/profiler/v2_x/custom_op_name.py:603,"return f(*args, **kwargs)",315.63,256
+other,aten__mul.70/aten__mul_multiply.535,/home/yikang/miniconda3/envs/neuron228/lib/python3.12/site-packages/torch_neuronx/experimental/profiler/v2_x/custom_op_name.py:603,"return f(*args, **kwargs)",315.36,256
+other,aten__mul.169/aten__mul_multiply.2570,/home/yikang/miniconda3/envs/neuron228/lib/python3.12/site-packages/torch_neuronx/experimental/profiler/v2_x/custom_op_name.py:603,"return f(*args, **kwargs)",313.29,256
+other,aten__mul.187/aten__mul_multiply.2940,/home/yikang/miniconda3/envs/neuron228/lib/python3.12/site-packages/torch_neuronx/experimental/profiler/v2_x/custom_op_name.py:603,"return f(*args, **kwargs)",311.37,256
+other,aten__mul.124/aten__mul_multiply.1645,/home/yikang/miniconda3/envs/neuron228/lib/python3.12/site-packages/torch_neuronx/experimental/profiler/v2_x/custom_op_name.py:603,"return f(*args, **kwargs)",310.97,256
+other,aten__mul.178/aten__mul_multiply.2755,/home/yikang/miniconda3/envs/neuron228/lib/python3.12/site-packages/torch_neuronx/experimental/profiler/v2_x/custom_op_name.py:603,"return f(*args, **kwargs)",310.83,256
+other,aten__mul.151/aten__mul_multiply.2200,/home/yikang/miniconda3/envs/neuron228/lib/python3.12/site-packages/torch_neuronx/experimental/profiler/v2_x/custom_op_name.py:603,"return f(*args, **kwargs)",310.09,256
+other,aten__mul.142/aten__mul_multiply.2015,/home/yikang/miniconda3/envs/neuron228/lib/python3.12/site-packages/torch_neuronx/experimental/profiler/v2_x/custom_op_name.py:603,"return f(*args, **kwargs)",310.0,256
+other,aten__mul.115/aten__mul_multiply.1460,/home/yikang/miniconda3/envs/neuron228/lib/python3.12/site-packages/torch_neuronx/experimental/profiler/v2_x/custom_op_name.py:603,"return f(*args, **kwargs)",308.97,256
+other,aten__mul.160/aten__mul_multiply.2385,/home/yikang/miniconda3/envs/neuron228/lib/python3.12/site-packages/torch_neuronx/experimental/profiler/v2_x/custom_op_name.py:603,"return f(*args, **kwargs)",308.92,256
+other,aten__mul.133/aten__mul_multiply.1830,/home/yikang/miniconda3/envs/neuron228/lib/python3.12/site-packages/torch_neuronx/experimental/profiler/v2_x/custom_op_name.py:603,"return f(*args, **kwargs)",308.89,256
+other,aten__mul.52/aten__mul_multiply.165,/home/yikang/miniconda3/envs/neuron228/lib/python3.12/site-packages/torch_neuronx/experimental/profiler/v2_x/custom_op_name.py:603,"return f(*args, **kwargs)",308.58,256
+other,aten__add.168/aten__add_add.2482,/home/yikang/miniconda3/envs/neuron228/lib/python3.12/site-packages/neuronx_distributed_inference/models/model_base.py:1389,layer_outputs = decoder_layer(,176.4,256
+other,aten__add.105/aten__add_add.1187,/home/yikang/miniconda3/envs/neuron228/lib/python3.12/site-packages/neuronx_distributed_inference/models/model_base.py:1389,layer_outputs = decoder_layer(,176.14,256
+other,aten__add.123/aten__add_add.1557,/home/yikang/miniconda3/envs/neuron228/lib/python3.12/site-packages/neuronx_distributed_inference/models/model_base.py:1389,layer_outputs = decoder_layer(,176.11,256
+other,aten__add.87/aten__add_add.817,/home/yikang/miniconda3/envs/neuron228/lib/python3.12/site-packages/neuronx_distributed_inference/models/model_base.py:1389,layer_outputs = decoder_layer(,176.05,256
+other,aten__add.132/aten__add_add.1742,/home/yikang/miniconda3/envs/neuron228/lib/python3.12/site-packages/neuronx_distributed_inference/models/model_base.py:1389,layer_outputs = decoder_layer(,176.02,256
+other,aten__add.114/aten__add_add.1372,/home/yikang/miniconda3/envs/neuron228/lib/python3.12/site-packages/neuronx_distributed_inference/models/model_base.py:1389,layer_outputs = decoder_layer(,176.01,256
+other,aten__add.186/aten__add_add.2852,/home/yikang/miniconda3/envs/neuron228/lib/python3.12/site-packages/neuronx_distributed_inference/models/model_base.py:1389,layer_outputs = decoder_layer(,175.82,256
+other,aten__add.96/aten__add_add.1002,/home/yikang/miniconda3/envs/neuron228/lib/python3.12/site-packages/neuronx_distributed_inference/models/model_base.py:1389,layer_outputs = decoder_layer(,175.64,256
+other,aten__add.78/aten__add_add.632,/home/yikang/miniconda3/envs/neuron228/lib/python3.12/site-packages/neuronx_distributed_inference/models/model_base.py:1389,layer_outputs = decoder_layer(,175.52,256
+other,aten__add.177/aten__add_add.2667,/home/yikang/miniconda3/envs/neuron228/lib/python3.12/site-packages/neuronx_distributed_inference/models/model_base.py:1389,layer_outputs = decoder_layer(,175.52,256
+other,aten__add.159/aten__add_add.2297,/home/yikang/miniconda3/envs/neuron228/lib/python3.12/site-packages/neuronx_distributed_inference/models/model_base.py:1389,layer_outputs = decoder_layer(,175.06,256
+other,aten__add.195/aten__add_add.3078,/home/yikang/miniconda3/envs/neuron228/lib/python3.12/site-packages/neuronx_distributed_inference/models/model_base.py:1389,layer_outputs = decoder_layer(,175.03,256
+other,aten__add.69/aten__add_add.447,/home/yikang/miniconda3/envs/neuron228/lib/python3.12/site-packages/neuronx_distributed_inference/models/model_base.py:1389,layer_outputs = decoder_layer(,174.77,256
+other,aten__add.150/aten__add_add.2112,/home/yikang/miniconda3/envs/neuron228/lib/python3.12/site-packages/neuronx_distributed_inference/models/model_base.py:1389,layer_outputs = decoder_layer(,174.72,256
+other,aten__add.141/aten__add_add.1927,/home/yikang/miniconda3/envs/neuron228/lib/python3.12/site-packages/neuronx_distributed_inference/models/model_base.py:1389,layer_outputs = decoder_layer(,174.72,256
+other,aten__add.60/aten__add_add.262,/home/yikang/miniconda3/envs/neuron228/lib/python3.12/site-packages/neuronx_distributed_inference/models/model_base.py:1389,layer_outputs = decoder_layer(,174.18,256
+other,aten__add.112/aten__add_add.1320,/home/yikang/miniconda3/envs/neuron228/lib/python3.12/site-packages/neuronx_distributed_inference/models/model_base.py:1389,layer_outputs = decoder_layer(,174.0,256
+other,aten__add.130/aten__add_add.1690,/home/yikang/miniconda3/envs/neuron228/lib/python3.12/site-packages/neuronx_distributed_inference/models/model_base.py:1389,layer_outputs = decoder_layer(,173.93,256
+other,aten__add.157/aten__add_add.2245,/home/yikang/miniconda3/envs/neuron228/lib/python3.12/site-packages/neuronx_distributed_inference/models/model_base.py:1389,layer_outputs = decoder_layer(,173.86,256
+other,aten__add.175/aten__add_add.2615,/home/yikang/miniconda3/envs/neuron228/lib/python3.12/site-packages/neuronx_distributed_inference/models/model_base.py:1389,layer_outputs = decoder_layer(,173.81,256
+other,aten__add.85/aten__add_add.765,/home/yikang/miniconda3/envs/neuron228/lib/python3.12/site-packages/neuronx_distributed_inference/models/model_base.py:1389,layer_outputs = decoder_layer(,173.74,256
+other,aten__add.139/aten__add_add.1875,/home/yikang/miniconda3/envs/neuron228/lib/python3.12/site-packages/neuronx_distributed_inference/models/model_base.py:1389,layer_outputs = decoder_layer(,173.71,256
+other,aten__add.76/aten__add_add.580,/home/yikang/miniconda3/envs/neuron228/lib/python3.12/site-packages/neuronx_distributed_inference/models/model_base.py:1389,layer_outputs = decoder_layer(,173.68,256
+other,aten__add.166/aten__add_add.2430,/home/yikang/miniconda3/envs/neuron228/lib/python3.12/site-packages/neuronx_distributed_inference/models/model_base.py:1389,layer_outputs = decoder_layer(,173.65,256
+other,aten__add.67/aten__add_add.395,/home/yikang/miniconda3/envs/neuron228/lib/python3.12/site-packages/neuronx_distributed_inference/models/model_base.py:1389,layer_outputs = decoder_layer(,173.63,256
+other,aten__add.193/aten__add_add.2985,/home/yikang/miniconda3/envs/neuron228/lib/python3.12/site-packages/neuronx_distributed_inference/models/model_base.py:1389,layer_outputs = decoder_layer(,173.48,256

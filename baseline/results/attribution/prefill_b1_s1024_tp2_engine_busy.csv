@@ -1,0 +1,40 @@
+engine,operator,busy_us,share_of_total
+gpsimd,attention,69.26,0.0013
+gpsimd,embedding,1.31,0.0
+gpsimd,mlp,65.91,0.0012
+gpsimd,o_proj,0.45,0.0
+gpsimd,other,14.83,0.0003
+gpsimd,qkv_rope,1290.66,0.0236
+gpsimd,rmsnorm,0.18,0.0
+gpsimd,sampling,70.23,0.0013
+gpsimd,unattributed,34.46,0.0006
+gpsimd,unresolved (outlined),1392.85,0.0254
+scalar,attention,603.3,0.011
+scalar,embedding,7.43,0.0001
+scalar,mlp,544.6,0.0099
+scalar,o_proj,17.09,0.0003
+scalar,other,243.15,0.0044
+scalar,qkv_rope,2975.45,0.0543
+scalar,rmsnorm,41.38,0.0008
+scalar,sampling,1.94,0.0
+scalar,unattributed,874.01,0.016
+scalar,unresolved (outlined),4192.63,0.0765
+tensor,attention,2060.76,0.0376
+tensor,embedding,48.86,0.0009
+tensor,mlp,17378.46,0.3172
+tensor,o_proj,123.06,0.0022
+tensor,other,327.18,0.006
+tensor,qkv_rope,5387.42,0.0983
+tensor,rmsnorm,171.2,0.0031
+tensor,unattributed,1679.28,0.0307
+tensor,unresolved (outlined),11359.02,0.2073
+vector,attention,579.27,0.0106
+vector,embedding,426.21,0.0078
+vector,mlp,701.8,0.0128
+vector,o_proj,31.14,0.0006
+vector,other,119.71,0.0022
+vector,qkv_rope,1815.93,0.0331
+vector,rmsnorm,64.91,0.0012
+vector,sampling,5424.35,0.099
+vector,unattributed,383.96,0.007
+vector,unresolved (outlined),1834.01,0.0335

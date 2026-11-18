@@ -23,8 +23,10 @@ if __name__ == '__main__':
     args = p.parse_args()
 
     prompt_len = args.seq_len - args.gen
-    tag = config_tag(args.batch, args.seq_len, args.tp, args.sampler, args.gen, args.bucketing)
-    override = neuron_override(args.sampler, args.bucketing)
+    tag = config_tag(
+        args.batch, args.seq_len, args.tp, args.sampler, args.gen, args.bucketing, args.variant
+    )
+    override = neuron_override(args.sampler, args.bucketing) | args.override
     # NxDI loads whatever build is in this dir, whatever its config: one dir per tag.
     os.environ.setdefault('NEURON_COMPILED_ARTIFACTS', f'{WORK}/cache/compiled/{tag}')
     os.environ.setdefault('VLLM_NEURON_FRAMEWORK', 'neuronx-distributed-inference')
@@ -45,11 +47,14 @@ if __name__ == '__main__':
     sp_first = SamplingParams(max_tokens=1, temperature=0.0, ignore_eos=True)
     sp_full = SamplingParams(max_tokens=args.gen, temperature=0.0, ignore_eos=True)
 
+    tokens = []
+
     def timed(sp):
         t = time.perf_counter()
         outs = llm.generate(prompts, sp, use_tqdm=False)
         dt = time.perf_counter() - t
         assert all(len(o.outputs[0].token_ids) == sp.max_tokens for o in outs)
+        tokens[:] = [list(o.outputs[0].token_ids) for o in outs]
         return dt
 
     timed(sp_first), timed(sp_full)  # warmup
@@ -68,6 +73,8 @@ if __name__ == '__main__':
         tp=args.tp,
         bucketing=args.bucketing,
         sampler=args.sampler,
+        variant=args.variant,
+        override=args.override,
         init_s=round(init_s, 1),
         check_text=check_text,
         ttft_s=ttft,
@@ -77,8 +84,9 @@ if __name__ == '__main__':
         output_tok_s=args.batch * args.gen / e2e,
         first_s=first,
         full_s=full,
+        tokens=tokens,
     )
-    summary = {k: v for k, v in res.items() if k not in ('first_s', 'full_s')}
+    summary = {k: v for k, v in res.items() if k not in ('first_s', 'full_s', 'tokens')}
     print('[bench]', json.dumps(summary), flush=True)
     out = args.out or f'{WORK}/results/{tag}.json'
     os.makedirs(os.path.dirname(out), exist_ok=True)

@@ -2,6 +2,7 @@
 # vllm is imported only inside build_llm and random_prompts, after the caller has set the Neuron
 # environment variables.
 import argparse
+import json
 import os
 import random
 
@@ -18,14 +19,24 @@ def config_args(gen, samplers, sampler_help=None):
     p.add_argument('--gen', type=int, default=gen, help='generated tokens per request')
     p.add_argument('--tp', type=int, default=2)
     p.add_argument('--sampler', choices=samplers, default='dynamic', help=sampler_help)
+    p.add_argument(
+        '--override',
+        type=json.loads,
+        default={},
+        help='JSON merged into override_neuron_config, e.g. \'{"top_k_kernel_enabled": true}\'',
+    )
+    p.add_argument(
+        '--variant', default='', help='suffix for the tag (and build dir) of an override'
+    )
     return p
 
 
-def config_tag(batch, seq_len, tp, sampler, gen=None, bucketing=False):
-    """b<batch>_s<context>[_g<gen>]_tp<tp>[_bkt][_<sampler>]; gen marks a benchmark run."""
+def config_tag(batch, seq_len, tp, sampler, gen=None, bucketing=False, variant=''):
+    """b<batch>_s<context>[_g<gen>]_tp<tp>[_bkt][_<sampler>][_<variant>]; gen marks a bench run."""
     tag = f'b{batch}_s{seq_len}' + (f'_g{gen}' if gen else '') + f'_tp{tp}'
     tag += '_bkt' if bucketing else ''
-    return tag + ('' if sampler == 'dynamic' else f'_{sampler}')
+    tag += '' if sampler == 'dynamic' else f'_{sampler}'
+    return tag + (f'_{variant}' if variant else '')
 
 
 def neuron_override(sampler, bucketing=False):

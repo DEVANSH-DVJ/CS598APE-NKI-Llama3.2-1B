@@ -22,13 +22,16 @@ if __name__ == '__main__':
     )
     args = p.parse_args()
 
-    tag = config_tag(args.batch, args.seq_len, args.tp, args.sampler) + args.suffix
+    tag = (
+        config_tag(args.batch, args.seq_len, args.tp, args.sampler, variant=args.variant)
+        + args.suffix
+    )
     out_tag = tag
     for b in args.buf:
         kind, mb = b.split('=')
         os.environ[f'NEURON_RT_PROFILE_BUF_{kind.upper()}_MB'] = mb
         out_tag += f'_{kind.lower()}{mb}'
-    override = neuron_override(args.sampler)
+    override = neuron_override(args.sampler) | args.override
     out = f'{WORK}/profiles/{out_tag}'
     os.environ.update(
         VLLM_NEURON_FRAMEWORK='neuronx-distributed-inference',

@@ -1,0 +1,5 @@
+# Decode-graph DGE levels at b1 1K, on top of top-k
+dgescalar|{"on_device_sampling_config": {"dynamic": true, "do_sample": false, "global_topk": 256, "top_k_kernel_enabled": true}}|OPT_KERNELS=cc 'OPT_TKG_CC=+--internal-enable-dge-levels scalar_dynamic_offset'
+dgevec|{"on_device_sampling_config": {"dynamic": true, "do_sample": false, "global_topk": 256, "top_k_kernel_enabled": true}}|OPT_KERNELS=cc 'OPT_TKG_CC=+--internal-enable-dge-levels scalar_dynamic_offset vector_dynamic_offsets'
+dgespill|{"on_device_sampling_config": {"dynamic": true, "do_sample": false, "global_topk": 256, "top_k_kernel_enabled": true}}|OPT_KERNELS=cc 'OPT_TKG_CC=+--internal-enable-dge-levels spill_reload scalar_dynamic_offset vector_dynamic_offsets'
+dgeio|{"on_device_sampling_config": {"dynamic": true, "do_sample": false, "global_topk": 256, "top_k_kernel_enabled": true}}|OPT_KERNELS=cc 'OPT_TKG_CC=+--internal-enable-dge-levels io scalar_dynamic_offset vector_dynamic_offsets'

@@ -1,0 +1,3 @@
+# b4 8K: switches that each helped, stacked; then the rotary table
+ktopk|{"on_device_sampling_config": {"dynamic": true, "do_sample": false, "global_topk": 256, "top_k_kernel_enabled": true}, "k_cache_transposed": true}
+ktopkrope|{"on_device_sampling_config": {"dynamic": true, "do_sample": false, "global_topk": 256, "top_k_kernel_enabled": true}, "k_cache_transposed": true}|OPT_KERNELS=rope

@@ -1,0 +1,6 @@
+# b1 8K: prefill-side switches (TTFT), plus the top-k kernel's prefill cost
+base|{}
+topk|{"on_device_sampling_config": {"dynamic": true, "do_sample": false, "global_topk": 256, "top_k_kernel_enabled": true}}
+fusedqkv|{"fused_qkv": true}
+fusedqkvnki|{"fused_qkv": true, "qkv_kernel_enabled": true, "qkv_nki_kernel_enabled": true}
+fusedqkvrope|{"fused_qkv": true, "qkv_kernel_enabled": true, "qkv_nki_kernel_enabled": true, "qkv_cte_nki_kernel_fuse_rope": true}

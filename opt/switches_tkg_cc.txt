@@ -1,0 +1,5 @@
+# Decode-graph compiler flags at b1 1K, on top of top-k
+topk|{"on_device_sampling_config": {"dynamic": true, "do_sample": false, "global_topk": 256, "top_k_kernel_enabled": true}}
+nolayerdet|{"on_device_sampling_config": {"dynamic": true, "do_sample": false, "global_topk": 256, "top_k_kernel_enabled": true}}|OPT_KERNELS=cc 'OPT_TKG_CC=--verify-hlo=true=>--recursive-layer-det=false --verify-hlo=true'
+o3|{"on_device_sampling_config": {"dynamic": true, "do_sample": false, "global_topk": 256, "top_k_kernel_enabled": true}}|OPT_KERNELS=cc 'OPT_TKG_CC= -O2 => -O3 '
+o1|{"on_device_sampling_config": {"dynamic": true, "do_sample": false, "global_topk": 256, "top_k_kernel_enabled": true}}|OPT_KERNELS=cc 'OPT_TKG_CC= -O2 => -O1 '

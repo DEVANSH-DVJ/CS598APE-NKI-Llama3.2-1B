@@ -13,10 +13,9 @@ while IFS='|' read -r name json envs; do
   v=$([ "$name" = base ] && echo '' || echo "$name")
   res="$out/b${batch}_s${seq}_${name}.json"; log="$out/b${batch}_s${seq}_${name}.log"
   [ -s "$res" ] && { echo "skip $name (done)"; continue; }
-  until "$here/baseline/cores_free.sh"; do echo "cores busy, waiting"; sleep 60; done
   echo "$(date +%T) start $name $json $envs"
   eval "envs_arr=($envs)"
-  setsid env "${envs_arr[@]}" timeout -k 30 "$limit" python "$here/baseline/bench.py" --batch "$batch" --seq-len "$seq" \
+  setsid env "${envs_arr[@]}" "$here/opt/devrun.sh" timeout -k 30 "$limit" python "$here/baseline/bench.py" --batch "$batch" --seq-len "$seq" \
     --variant "$v" --override "$json" --out "$res" "$@" > "$log" 2>&1 < /dev/null &
   pid=$!; wait $pid; rc=$?
   kill -KILL -- -$pid 2>/dev/null; sleep 5

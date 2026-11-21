@@ -1,0 +1,2 @@
+# Decode MLP kernel on top of top-k, b1 1K (MLP weights skip NxD's layout optimization)
+mlpk7|{"on_device_sampling_config": {"dynamic": true, "do_sample": false, "global_topk": 256, "top_k_kernel_enabled": true}, "mlp_kernel_enabled": true, "weights_to_skip_layout_optimization": [".*mlp.*"]}|OPT_KERNELS=mlp

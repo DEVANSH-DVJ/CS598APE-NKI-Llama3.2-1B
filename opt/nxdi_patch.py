@@ -16,8 +16,8 @@ def apply(name, module):
         _patch_tkg_compiler_args(module)
     if name.endswith('llama.modeling_llama') and 'rope' in ENABLED:
         _patch_rope_table(module.Llama3RotaryEmbedding)
-    if name.endswith('llama.modeling_llama') and 'mlpcte' in ENABLED:
-        _patch_mlp_prefill(module.NeuronLlamaMLP)
+    if name.endswith('llama.modeling_llama') and ('mlpcte' in ENABLED or 'mlp' in ENABLED):
+        _patch_mlp_prefill(module.NeuronLlamaMLP, decode_kernel='mlp' in ENABLED)
     if name.endswith('neuronx_distributed_model_loader') and 'cpusampler' in ENABLED:
         from vllm.v1.sample.sampler import Sampler
 
@@ -25,7 +25,7 @@ def apply(name, module):
         _log('host sampler class restored')
 
 
-def _patch_mlp_prefill(cls):
+def _patch_mlp_prefill(cls, decode_kernel=False):
     import torch
     from neuronx_distributed.parallel_layers.mappings import (
         reduce_from_tensor_model_parallel_region,
@@ -35,10 +35,25 @@ def _patch_mlp_prefill(cls):
 
     def forward(self, x, rmsnorm=None, residual=None, adapter_ids=None):
         small = x.shape[0] * x.shape[1] <= 128
-        if not self.mlp_kernel_enabled or small:
+        if not self.mlp_kernel_enabled or (small and not decode_kernel):
             return original(self, x, rmsnorm, residual, adapter_ids)
         assert not self.sequence_parallel_enabled and residual is None
         h = rmsnorm(x) if rmsnorm is not None else x
+        if small:
+            from opt.kernels.mlp_decode import mlp_decode
+
+            B, S, H = h.shape
+            yt = mlp_decode(
+                h.reshape(B * S, H).t().contiguous(),
+                self.gate_proj.weight.data,
+                self.up_proj.weight.data,
+                self.down_proj.weight.data,
+            )
+            y = yt.permute(2, 1, 0).reshape(B, S, H).to(x.dtype)
+            y = reduce_from_tensor_model_parallel_region(
+                y, process_group=self.tensor_model_parallel_group
+            )
+            return (y, None)
         gate = torch.matmul(h, self.gate_proj.weight)
         up = torch.matmul(h, self.up_proj.weight)
         y = torch.matmul(self.act_fn(gate) * up, self.down_proj.weight)
@@ -48,7 +63,7 @@ def _patch_mlp_prefill(cls):
         return (y, None)
 
     cls.forward = forward
-    _log('prefill MLP fallback installed (decode uses the MLP TKG kernel)')
+    _log('MLP patch installed')
 
 
 def _patch_rope_table(cls):

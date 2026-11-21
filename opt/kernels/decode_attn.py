@@ -1,8 +1,13 @@
 # Decode attention over the cached tokens, per (sequence, KV-head pair), K cache transposed.
 # The new token and normalization are added in decode_attn_torch.py.
+import os
+
 import nki
 import nki.isa as nisa
 import nki.language as nl
+
+# swdge makes GpSimd generate a descriptor per 128 B V row (3x slower at b4 8K)
+DGE = getattr(nisa.dge_mode, os.environ.get('OPT_ATTN_DGE', 'none'))
 
 NEG = -30000.0
 CHUNK = 4096  # tokens per K/V load
@@ -36,7 +41,7 @@ def decode_attn_prior(qbd, kt, vb, lens):
 
     for b in nl.static_range(B):
         lv = nl.ndarray((128, 1), dtype=nl.float32, buffer=nl.sbuf)
-        nisa.dma_copy(dst=lv, src=lens[b])
+        nisa.dma_copy(dst=lv, src=lens[b], dge_mode=DGE)
         idx = nl.ndarray((128, WT), dtype=nl.int32, buffer=nl.sbuf)
         nisa.iota(dst=idx, pattern=[[TC, NC], [128, NBC], [0, 8]], offset=0, channel_multiplier=1)
         bias = nl.ndarray((128, WT), dtype=nl.float32, buffer=nl.sbuf)
@@ -46,7 +51,7 @@ def decode_attn_prior(qbd, kt, vb, lens):
 
         for p in nl.static_range(NP):
             qt = nl.ndarray((128, 8), dtype=qbd.dtype, buffer=nl.sbuf)
-            nisa.dma_copy(dst=qt, src=qbd[b, p])
+            nisa.dma_copy(dst=qt, src=qbd[b, p], dge_mode=DGE)
 
             # scores with tokens on partitions, column (block, head)
             sc = nl.ndarray((128, WT), dtype=nl.float32, buffer=nl.psum)
@@ -56,6 +61,7 @@ def decode_attn_prior(qbd, kt, vb, lens):
                     nisa.dma_copy(
                         dst=kc[gi * 64 : (gi + 1) * 64, :],
                         src=kt[b, 2 * p + gi, :, c * TC : (c + 1) * TC],
+                        dge_mode=DGE,
                     )
                 for j in nl.static_range(NBC):
                     col = (c * NBC + j) * 8
@@ -85,7 +91,9 @@ def decode_attn_prior(qbd, kt, vb, lens):
                 for j in nl.static_range(NBC):
                     for gi in nl.static_range(2):
                         nisa.dma_copy(
-                            dst=vc[:, j, gi * 64 : (gi + 1) * 64], src=vb[b, 2 * p + gi, c, j]
+                            dst=vc[:, j, gi * 64 : (gi + 1) * 64],
+                            src=vb[b, 2 * p + gi, c, j],
+                            dge_mode=DGE,
                         )
                 for j in nl.static_range(NBC):
                     col = (c * NBC + j) * 8

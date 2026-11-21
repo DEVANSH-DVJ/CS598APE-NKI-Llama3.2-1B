@@ -2,6 +2,7 @@
 import os
 
 if os.environ.get('OPT_KERNELS'):
+    os.environ.setdefault('NEURON_PLATFORM_TARGET_OVERRIDE', 'trn1')
     import importlib.abc
     import importlib.util
     import sys

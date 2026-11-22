@@ -12,6 +12,7 @@ if os.environ.get('OPT_KERNELS'):
         'neuronx_distributed_inference.models.model_wrapper',
         'neuronx_distributed_inference.models.llama.modeling_llama',
         'vllm_neuron.worker.neuronx_distributed_model_loader',
+        'neuronx_distributed_inference.modules.kvcache.kv_cache_manager',
     }
 
     class _PatchAfterLoad(importlib.abc.MetaPathFinder):

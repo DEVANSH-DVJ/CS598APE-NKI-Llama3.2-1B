@@ -38,6 +38,9 @@ trn1.2xlarge (TP=2, BF16, vLLM 0.13, Neuron SDK 2.28.1). Every number below is a
   than the compiler (14.49 vs 12.29 ms TPOT at b4 8K).
 - `kernels/mlp_decode.py`: decode MLP at 350 GB/s standalone against the compiler's ~240; inside the decode
   graph an extra 0.69 GB per step of intermediate copies cancels the gain (cause open).
+- `kernels/k_transpose.py` (`OPT_KERNELS=kvwrite`): prefill writes K into the transposed cache with its own
+  kernel and a constant-index write, while decode keeps its path; tokens unchanged, but b1 8K TTFT is
+  349.9 ms against 346.3 with NxD's write and 334.8 without the transposed cache (that gap is still unexplained).
 
 ## Tools
 

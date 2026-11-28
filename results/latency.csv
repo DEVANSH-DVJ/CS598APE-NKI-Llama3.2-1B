@@ -1,0 +1,49 @@
+tag,batch,seq_len,variant,compiled_by,ttft_median_ms,tpot_ms,ttft_calls_ms,france_continuation,tokens_sha1
+b1_s1024_g128_tp2,1,1024,baseline,vllm-neuron,37.09,12.074,37.59 37.16 37.09 37.03 37.06,Paris. It is the most visited city in the world. It is also the,5248b9daf912
+b1_s1024_g128_tp2_topk,1,1024,topk,vllm-neuron,32.77,6.844,33.09 32.83 32.77 32.74 32.67,Paris. It is the most visited city in the world. It is also the,5248b9daf912
+b1_s1024_g128_tp2_topk-ktrans,1,1024,topk-ktrans,vllm-neuron,31.61,6.967,31.92 31.45 31.40 31.65 31.61,Paris. It is the most visited city in the world. It is also the,5248b9daf912
+b1_s1024_g128_tp2_topk-ktrans-attn-attncte-lmhead-qkv-oproj,1,1024,topk-ktrans-attn-attncte-lmhead-qkv-oproj,compile.py,30.27,6.328,30.55 30.27 30.32 30.20 30.15,Paris. It is the most populous city in France and the center of the Paris,5248b9daf912
+b1_s2048_g128_tp2,1,2048,baseline,compile.py,75.38,12.128,75.89 75.44 75.38 75.35 75.32,Paris. It is the most populous city in France and the country's capital.,f97a94d572cb
+b1_s2048_g128_tp2_topk,1,2048,topk,vllm-neuron,69.97,6.818,70.51 70.13 69.95 69.97 69.92,Paris. It is the most populous city in the country and the most populous urban,7a3c51ddc497
+b1_s2048_g128_tp2_topk-ktrans,1,2048,topk-ktrans,compile.py,72.81,7.143,74.07 73.35 72.81 72.30 72.02,Paris. It is the most populous city in the country and the most populous urban,7a3c51ddc497
+b1_s2048_g128_tp2_topk-ktrans-attn-attncte-lmhead-qkv-oproj,1,2048,topk-ktrans-attn-attncte-lmhead-qkv-oproj,compile.py,70.65,6.476,71.28 71.02 70.65 70.49 70.45,Paris. It is the most populous city in France and the center of the Paris,f97a94d572cb
+b1_s4096_g128_tp2,1,4096,baseline,compile.py,144.79,12.585,145.02 144.79 144.81 144.52 144.55,Paris. It is the most populous city in France and the center of the Paris,6df110bac5b7
+b1_s4096_g128_tp2_topk,1,4096,topk,vllm-neuron,140.96,7.394,141.23 140.96 141.33 140.78 140.46,Paris. The city is located in the north of the country. The city is,6df110bac5b7
+b1_s4096_g128_tp2_topk-ktrans,1,4096,topk-ktrans,compile.py,144.79,7.188,145.24 144.84 144.73 144.79 144.67,Paris. It is the most visited city in the world. It is also the,6df110bac5b7
+b1_s4096_g128_tp2_topk-ktrans-attn-attncte-lmhead-qkv-oproj,1,4096,topk-ktrans-attn-attncte-lmhead-qkv-oproj,compile.py,111.28,6.544,111.28 111.22 111.19 111.30 111.28,Paris. It is the most populous city in France and the center of the Paris,22802e51fc87
+b1_s8192_g128_tp2,1,8192,baseline,vllm-neuron,340.86,13.2,341.09 341.06 340.86 340.65 340.58,Paris. It is the most populous city in France and the center of the Paris,dde56a2430eb
+b1_s8192_g128_tp2_topk,1,8192,topk,vllm-neuron,335.82,7.986,335.89 336.00 335.82 335.79 335.81,Paris. The city is located in the north of the country. The city is,dde56a2430eb
+b1_s8192_g128_tp2_topk-ktrans,1,8192,topk-ktrans,vllm-neuron,347.16,7.769,347.01 347.11 347.16 347.32 347.23,Paris. It is the most visited city in the world. It is also the,dde56a2430eb
+b1_s8192_g128_tp2_topk-ktrans-attn-attncte-lmhead-qkv-oproj,1,8192,topk-ktrans-attn-attncte-lmhead-qkv-oproj,compile.py,249.1,6.803,249.19 249.09 249.10 249.15 248.96,Paris. It is the most populous city in France and the center of the Paris,dde56a2430eb
+b1_s16384_g128_tp2,1,16384,baseline,compile.py,1027.43,14.547,1027.13 1027.61 1027.43 1027.51 1027.43,Paris. It is the most populous city in France and the center of the Paris,f7bd683b4a3a
+b1_s16384_g128_tp2_topk,1,16384,topk,vllm-neuron,1022.5,9.176,1022.05 1022.50 1022.25 1022.66 1022.53,Paris. The city is located in the north of the country. The city is,f7bd683b4a3a
+b1_s16384_g128_tp2_topk-ktrans,1,16384,topk-ktrans,compile.py,1046.35,8.76,1046.63 1046.36 1046.27 1046.35 1046.29,Paris. It is the most visited city in the world. It is also the,f7bd683b4a3a
+b1_s16384_g128_tp2_topk-ktrans-attn-attncte-lmhead-qkv-oproj,1,16384,topk-ktrans-attn-attncte-lmhead-qkv-oproj,compile.py,694.62,7.373,694.64 694.87 694.58 694.57 694.62,Paris. It is the most populous city in France and the center of the Paris,f7bd683b4a3a
+b1_s32768_g128_tp2,1,32768,baseline,vllm-neuron,3144.82,17.458,3144.69 3144.76 3144.82 3145.06 3145.11,"Paris, and it is the most visited city in the world. It is a",a8284675f112
+b1_s32768_g128_tp2_topk,1,32768,topk,vllm-neuron,3140.17,12.189,3139.73 3140.49 3140.24 3139.90 3140.17,"Paris, and it is the most visited city in the world. It is a",a8284675f112
+b1_s32768_g128_tp2_topk-ktrans,1,32768,topk-ktrans,vllm-neuron,3184.59,10.749,3184.47 3184.75 3184.59 3184.70 3184.58,Paris. The city is located in the north of the country. The city is,a8284675f112
+b1_s32768_g128_tp2_topk-ktrans-attn-attncte-lmhead-qkv-oproj,1,32768,topk-ktrans-attn-attncte-lmhead-qkv-oproj,compile.py,1715.53,8.51,1714.65 1715.53 1715.60 1715.22 1915.73,Paris. It is the most populous city in France and the center of the Paris,a8284675f112
+b4_s1024_g128_tp2,4,1024,baseline,vllm-neuron,143.42,12.747,143.80 143.36 143.35 143.42 143.46,Paris. It is the most populous city in France and the country's capital and,d3c1469b1391
+b4_s1024_g128_tp2_topk,4,1024,topk,vllm-neuron,156.86,7.165,173.06 162.13 156.86 152.41 146.69,"Paris, and it is the most visited city in the world. It is a",d3c1469b1391
+b4_s1024_g128_tp2_topk-ktrans,4,1024,topk-ktrans,vllm-neuron,124.02,8.798,124.02 125.00 124.63 122.52 122.40,"Paris, and it is the most visited city in the world. It is a",d3c1469b1391
+b4_s1024_g128_tp2_topk-ktrans-attn-attncte-lmhead-qkv-oproj,4,1024,topk-ktrans-attn-attncte-lmhead-qkv-oproj,compile.py,117.53,7.301,120.46 118.59 116.85 116.60 117.53,Paris. It is the most populous city in France and the center of the Paris,d3c1469b1391
+b4_s2048_g128_tp2,4,2048,baseline,compile.py,302.8,13.37,303.68 302.68 302.87 302.80 302.80,Paris. It is the most populous city in France and the center of the Paris,7c15104f6b85
+b4_s2048_g128_tp2_topk,4,2048,topk,compile.py,269.69,9.374,270.17 269.66 269.68 269.71 269.69,"Paris, and it is the most visited city in the world. It is a",7c15104f6b85
+b4_s2048_g128_tp2_topk-ktrans,4,2048,topk-ktrans,compile.py,269.48,9.386,269.91 269.49 269.48 269.35 269.48,"Paris, and it is the most visited city in the world. It is a",7c15104f6b85
+b4_s2048_g128_tp2_topk-ktrans-attn-attncte-lmhead-qkv-oproj,4,2048,topk-ktrans-attn-attncte-lmhead-qkv-oproj,compile.py,272.58,7.559,270.01 269.89 272.58 273.17 272.82,Paris. It is the most populous city in France and the center of the Paris,7c15104f6b85
+b4_s4096_g128_tp2,4,4096,baseline,compile.py,596.54,14.584,596.91 596.34 596.54 596.45 596.59,Paris. It is the most populous city in France and the center of the Paris,59164a665103
+b4_s4096_g128_tp2_topk,4,4096,topk,vllm-neuron,577.3,9.285,577.49 577.31 577.23 577.28 577.30,Paris. It is the most populous city in the country and the most populous urban,552a229a5f25
+b4_s4096_g128_tp2_topk-ktrans,4,4096,topk-ktrans,compile.py,566.62,10.068,567.21 566.65 566.56 566.62 566.62,Paris. The city is located in the north of the country. The city is,2066ee6aaecb
+b4_s4096_g128_tp2_topk-ktrans-attn-attncte-lmhead-qkv-oproj,4,4096,topk-ktrans-attn-attncte-lmhead-qkv-oproj,compile.py,440.19,7.942,440.93 440.16 440.51 440.19 440.06,Paris. It is the most populous city in France and the center of the Paris,552a229a5f25
+b4_s8192_g128_tp2,4,8192,baseline,vllm-neuron,1398.35,21.666,1400.41 1400.13 1398.35 1397.51 1397.61,Paris. It is the most populous city in France and the center of the Paris,c730fb83ee7c
+b4_s8192_g128_tp2_topk,4,8192,topk,vllm-neuron,1377.02,15.869,1376.98 1377.10 1377.02 1376.94 1377.04,Paris. It is the most populous city in the country and the most populous urban,a408c4a6c780
+b4_s8192_g128_tp2_topk-ktrans,4,8192,topk-ktrans,vllm-neuron,1365.17,12.332,1365.44 1364.99 1364.87 1365.47 1365.17,Paris. The city is located in the north of the country. The city is,a408c4a6c780
+b4_s8192_g128_tp2_topk-ktrans-attn-attncte-lmhead-qkv-oproj,4,8192,topk-ktrans-attn-attncte-lmhead-qkv-oproj,compile.py,1012.86,9.073,1014.14 1012.51 1012.28 1012.86 1013.13,Paris. It is the most populous city in France and the center of the Paris,2f08efcb95e5
+b4_s16384_g128_tp2,4,16384,baseline,compile.py,4188.5,30.149,4188.47 4186.91 4189.22 4188.50 4190.02,Paris. It is the most populous city in France and the center of the Paris,a44ff453722f
+b4_s16384_g128_tp2_topk,4,16384,topk,vllm-neuron,4168.59,25.124,4168.24 4168.75 4169.30 4168.59 4168.44,Paris. It is the most populous city in the country and the most populous urban,028f898f5bfe
+b4_s16384_g128_tp2_topk-ktrans,4,16384,topk-ktrans,compile.py,4150.48,16.408,4151.12 4150.23 4149.90 4150.48 4151.00,Paris. The city is located in the north of the country. The city is,15d87e6d2b54
+b4_s16384_g128_tp2_topk-ktrans-attn-attncte-lmhead-qkv-oproj,4,16384,topk-ktrans-attn-attncte-lmhead-qkv-oproj,compile.py,2775.11,11.401,2775.09 2775.95 2775.60 2775.07 2775.11,Paris. It is the most populous city in France and the center of the Paris,a44ff453722f
+b4_s32768_g128_tp2,4,32768,baseline,vllm-neuron,12763.95,49.551,12763.95 12763.83 12765.29 12763.80 12764.80,Paris. It is the most visited city in the world. It is also the,c1155bf76f38
+b4_s32768_g128_tp2_topk,4,32768,topk,vllm-neuron,12746.84,44.666,12746.83 12746.98 12745.95 12747.45 12746.84,Paris. It is the most visited city in the world. It is also the,c1155bf76f38
+b4_s32768_g128_tp2_topk-ktrans,4,32768,topk-ktrans,vllm-neuron,12666.86,26.051,12666.60 12666.49 12667.53 12667.20 12666.86,Paris. The city is located in the north of the country. The city is,efa5679bb1ad
+b4_s32768_g128_tp2_topk-ktrans-attn-attncte-kvwrite-lmhead-qkv-oproj,4,32768,topk-ktrans-attn-attncte-kvwrite-lmhead-qkv-oproj,compile.py,7076.57,16.047,7076.33 7076.28 7076.63 7076.57 7076.82,Paris. It is the most populous city in France and the center of the Paris,b99146ffb545

@@ -1,2 +1,0 @@
-# b1 8K: prefill rotary table on top of the top-k kernel
-toprope|{"on_device_sampling_config": {"dynamic": true, "do_sample": false, "global_topk": 256, "top_k_kernel_enabled": true}}|OPT_KERNELS=rope

@@ -1,4 +1,4 @@
-# CPU-only NKI simulator for machines without Neuron devices; trn1 runs use the venv from setup.sh.
+# CPU-only NKI simulator for machines without a Neuron device.
 FROM ubuntu:24.04
 
 ENV DEBIAN_FRONTEND=noninteractive
@@ -15,5 +15,5 @@ RUN python3 -m venv $VIRTUAL_ENV && \
     nki==0.6.0 numpy==2.2.6 ml-dtypes==0.6.0 && \
   pip install --no-cache-dir pytest==8.4.2 ruff==0.17.0
 
-# Simulate the trn1 NeuronCore generation.
+# simulate the trn1 NeuronCore generation
 ENV NEURON_PLATFORM_TARGET_OVERRIDE=trn1

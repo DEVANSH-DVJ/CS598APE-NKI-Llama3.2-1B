@@ -1,1 +1,0 @@
-ktopk|{"on_device_sampling_config": {"dynamic": true, "do_sample": false, "global_topk": 256, "top_k_kernel_enabled": true}, "k_cache_transposed": true}

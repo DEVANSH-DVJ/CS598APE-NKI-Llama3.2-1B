@@ -1,4 +1,0 @@
-# Second round: fused QKV (the QKV kernels require it)
-fusedqkv|{"fused_qkv": true}
-fusedqkvk|{"fused_qkv": true, "qkv_kernel_enabled": true}
-fusedqkvnki|{"fused_qkv": true, "qkv_kernel_enabled": true, "qkv_nki_kernel_enabled": true}

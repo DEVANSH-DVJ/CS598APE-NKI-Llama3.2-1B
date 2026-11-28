@@ -1,2 +1,0 @@
-# NxD's decode MLP kernel with a native prefill MLP, b1 1K, on top of top-k
-mlptkgk|{"on_device_sampling_config": {"dynamic": true, "do_sample": false, "global_topk": 256, "top_k_kernel_enabled": true}, "mlp_kernel_enabled": true, "mlp_tkg_nki_kernel_enabled": true}|OPT_KERNELS=mlpcte

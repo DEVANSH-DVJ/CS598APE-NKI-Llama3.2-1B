@@ -1,0 +1,133 @@
+Replies at 32K, the random-token prompts of accuracy.py omitted as not text.
+
+$ bench/lock.sh python -m bench.latency.latency --batch 1 --seq-len 32768 --variant baseline
+$ bench/lock.sh python -m bench.accuracy.accuracy --batch 1 --seq-len 32768 --variant baseline
+> The capital of France is
+Paris, and it is the most visited city in the world. It is a
+
+> The lighthouse stood at the end of a narrow spit of rock, and for forty years the same family had kept its lamp burning. Every evening the keeper climbed the spiral stairs, trimmed the wick, and wound the clockwork that turned the lens. One stormy night in November,
+the wind and rain beat down on the lighthouse, and the keeper was forced to abandon his post. The wind and rain continued to beat down on the lighthouse, and the keeper was forced to abandon his post. The wind and rain continued to beat down on the lighthouse, and the keeper was forced to abandon his post. The wind and rain continued to beat down on the lighthouse, and the keeper was forced to abandon his post. The wind and rain continued to beat down on the lighthouse, and the keeper was forced to abandon his post. The wind and rain continued to beat down on the lighthouse, and the
+
+> To make bread at home, mix flour, water, salt, and a little yeast into a rough dough. Let it rest for half an hour, then knead it until it feels smooth and springs back when pressed. After the dough has doubled in size,
+shape it into a loaf and let it rise for another half hour. Bake it in a preheated oven at 350 degrees for 30 minutes.Question: I have a question about the bread machine. I have a bread machine that has a dough cycle. I have a recipe that calls for 1 cup of water, 1 cup of flour, 1/2 cup of sugar, 1/2 cup of salt, 1/2 cup of yeast, and 1/2 cup of oil. I have a bread machine that has a dough cycle. I have a recipe that calls for 1 cup
+
+> A binary search finds an item in a sorted list by repeatedly halving the range that could contain it. It compares the target with the middle element and discards the half that cannot hold the target. Because the range shrinks by half at every step,
+the search halts when the target is found. The time complexity of a binary search is O(log n), where n is the number of elements in the list.
+A binary search finds an item in a sorted list by repeatedly halving the range that could contain it. It compares the target with the middle element and discards the half that cannot hold the target. Because the range shrinks by half at every step, the search halts when the target is found. The time complexity of a binary search is O(log n), where n is the number of elements in the list.
+A binary search finds an item in a sorted list by
+
+> The city council met on Tuesday to discuss the new bus routes. Residents of the northern districts complained that the changes would double their travel time to the hospital. After two hours of debate, the council
+decided to postpone the decision until the next meeting.
+The city council met on Tuesday to discuss the new bus routes. Residents of the northern districts complained that the changes would double their travel time to the hospital. After two hours of debate, the council decided to postpone the decision until the next meeting.
+The city council met on Tuesday to discuss the new bus routes. Residents of the northern districts complained that the changes would double their travel time to the hospital. After two hours of debate, the council decided to postpone the decision until the next meeting.
+The city council met on Tuesday to discuss the new bus routes. Residents of the northern districts complained that
+
+$ bench/lock.sh python -m bench.latency.latency --batch 4 --seq-len 32768 --variant baseline
+$ bench/lock.sh python -m bench.accuracy.accuracy --batch 4 --seq-len 32768 --variant baseline
+> The capital of France is
+Paris. It is the most visited city in the world. It is also the
+
+> The lighthouse stood at the end of a narrow spit of rock, and for forty years the same family had kept its lamp burning. Every evening the keeper climbed the spiral stairs, trimmed the wick, and wound the clockwork that turned the lens. One stormy night in November,
+the wind and rain beat down on the lighthouse, and the keeper was forced to abandon his post. The wind and rain continued to beat down on the lighthouse, and the keeper was forced to abandon his post. The wind and rain continued to beat down on the lighthouse, and the keeper was forced to abandon his post. The wind and rain continued to beat down on the lighthouse, and the keeper was forced to abandon his post. The wind and rain continued to beat down on the lighthouse, and the keeper was forced to abandon his post. The wind and rain continued to beat down on the lighthouse, and the
+
+> To make bread at home, mix flour, water, salt, and a little yeast into a rough dough. Let it rest for half an hour, then knead it until it feels smooth and springs back when pressed. After the dough has doubled in size,
+shape it into a loaf and let it rise for another half hour. Bake it in a preheated oven at 350 degrees for 30 minutes.Question: I have a question about the bread machine. I have a bread machine that has a dough cycle. I have a recipe that calls for 1 cup of water, 1 cup of flour, 1/2 cup of sugar, 1/2 cup of salt, 1/2 cup of yeast, and 1/2 cup of oil. I have a bread machine that has a dough cycle. I have a recipe that calls for 1 cup
+
+> A binary search finds an item in a sorted list by repeatedly halving the range that could contain it. It compares the target with the middle element and discards the half that cannot hold the target. Because the range shrinks by half at every step,
+the search halts when the target is found. The time complexity of a binary search is O(log n), where n is the number of elements in the list.
+A binary search finds an item in a sorted list by repeatedly halving the range that could contain it. It compares the target with the middle element and discards the half that cannot hold the target. Because the range shrinks by half at every step, the search halts when the target is found. The time complexity of a binary search is O(log n), where n is the number of elements in the list.
+A binary search finds an item in a sorted list by
+
+> The city council met on Tuesday to discuss the new bus routes. Residents of the northern districts complained that the changes would double their travel time to the hospital. After two hours of debate, the council
+decided to postpone the decision until the next meeting.
+The city council met on Tuesday to discuss the new bus routes. Residents of the northern districts complained that the changes would double their travel time to the hospital. After two hours of debate, the council decided to postpone the decision until the next meeting.
+The city council met on Tuesday to discuss the new bus routes. Residents of the northern districts complained that the changes would double their travel time to the hospital. After two hours of debate, the council decided to postpone the decision until the next meeting.
+The city council met on Tuesday to discuss the new bus routes. Residents of the northern districts complained that
+
+$ bench/lock.sh python -m bench.latency.latency --batch 1 --seq-len 32768 --variant topk-ktrans
+$ bench/lock.sh python -m bench.accuracy.accuracy --batch 1 --seq-len 32768 --variant topk-ktrans
+> The capital of France is
+Paris. The city is located in the north of the country. The city is
+
+> The lighthouse stood at the end of a narrow spit of rock, and for forty years the same family had kept its lamp burning. Every evening the keeper climbed the spiral stairs, trimmed the wick, and wound the clockwork that turned the lens. One stormy night in November,
+the wind and rain beat down on the lighthouse, and the keeper was forced to abandon his post. The wind and rain continued to beat down on the lighthouse, and the keeper was forced to abandon his post. The wind and rain continued to beat down on the lighthouse, and the keeper was forced to abandon his post. The wind and rain continued to beat down on the lighthouse, and the keeper was forced to abandon his post. The wind and rain continued to beat down on the lighthouse, and the keeper was forced to abandon his post. The wind and rain continued to beat down on the lighthouse, and the
+
+> To make bread at home, mix flour, water, salt, and a little yeast into a rough dough. Let it rest for half an hour, then knead it until it feels smooth and springs back when pressed. After the dough has doubled in size,
+shape it into a loaf and let it rise for another half hour. Bake it in a preheated oven at 350 degrees for 30 minutes.Question: I have a question about the bread machine. I have a bread machine that has a dough cycle. I have a recipe that calls for 1 cup of water, 1 cup of flour, 1/2 cup of sugar, 1/2 cup of salt, 1/2 cup of yeast, and 1/2 cup of oil. I have a bread machine that has a dough cycle. I have a recipe that calls for 1 cup
+
+> A binary search finds an item in a sorted list by repeatedly halving the range that could contain it. It compares the target with the middle element and discards the half that cannot hold the target. Because the range shrinks by half at every step,
+the search halts when the target is found. The time complexity of a binary search is O(log n), where n is the number of elements in the list.
+A binary search finds an item in a sorted list by repeatedly halving the range that could contain it. It compares the target with the middle element and discards the half that cannot hold the target. Because the range shrinks by half at every step, the search halts when the target is found. The time complexity of a binary search is O(log n), where n is the number of elements in the list.
+A binary search finds an item in a sorted list by
+
+> The city council met on Tuesday to discuss the new bus routes. Residents of the northern districts complained that the changes would double their travel time to the hospital. After two hours of debate, the council
+decided to postpone the decision until the next meeting.
+The city council met on Tuesday to discuss the new bus routes. Residents of the northern districts complained that the changes would double their travel time to the hospital. After two hours of debate, the council decided to postpone the decision until the next meeting.
+The city council met on Tuesday to discuss the new bus routes. Residents of the northern districts complained that the changes would double their travel time to the hospital. After two hours of debate, the council decided to postpone the decision until the next meeting.
+The city council met on Tuesday to discuss the new bus routes. Residents of the northern districts complained that
+
+$ bench/lock.sh python -m bench.latency.latency --batch 4 --seq-len 32768 --variant topk-ktrans
+$ bench/lock.sh python -m bench.accuracy.accuracy --batch 4 --seq-len 32768 --variant topk-ktrans
+> The capital of France is
+Paris. The city is located in the north of the country. The city is
+
+> The lighthouse stood at the end of a narrow spit of rock, and for forty years the same family had kept its lamp burning. Every evening the keeper climbed the spiral stairs, trimmed the wick, and wound the clockwork that turned the lens. One stormy night in November,
+the wind and rain beat down on the lighthouse, and the keeper was forced to abandon his post. The wind and rain continued to beat down on the lighthouse, and the keeper was forced to abandon his post. The wind and rain continued to beat down on the lighthouse, and the keeper was forced to abandon his post. The wind and rain continued to beat down on the lighthouse, and the keeper was forced to abandon his post. The wind and rain continued to beat down on the lighthouse, and the keeper was forced to abandon his post. The wind and rain continued to beat down on the lighthouse, and the
+
+> To make bread at home, mix flour, water, salt, and a little yeast into a rough dough. Let it rest for half an hour, then knead it until it feels smooth and springs back when pressed. After the dough has doubled in size,
+shape it into a loaf and let it rise for another half hour. Bake it in a preheated oven at 350 degrees for 30 minutes.Question: I have a question about the yeast. I have a recipe that calls for 1/4 cup of yeast. I have a 1/4 cup measuring cup. I don't know how to measure the yeast. I have a scale, but I don't know how to use it. I have a scale that says 1/4 cup, but I don't know how to use it. I have a scale that says 1/4 cup,
+
+> A binary search finds an item in a sorted list by repeatedly halving the range that could contain it. It compares the target with the middle element and discards the half that cannot hold the target. Because the range shrinks by half at every step,
+the search halts when the target is found. The time complexity of a binary search is O(log n), where n is the number of elements in the list.
+A binary search finds an item in a sorted list by repeatedly halving the range that could contain it. It compares the target with the middle element and discards the half that cannot hold the target. Because the range shrinks by half at every step, the search halts when the target is found. The time complexity of a binary search is O(log n), where n is the number of elements in the list.
+A binary search finds an item in a sorted list by
+
+> The city council met on Tuesday to discuss the new bus routes. Residents of the northern districts complained that the changes would double their travel time to the hospital. After two hours of debate, the council
+decided to postpone the decision until the next meeting.
+The city council met on Tuesday to discuss the new bus routes. Residents of the northern districts complained that the changes would double their travel time to the hospital. After two hours of debate, the council decided to postpone the decision until the next meeting.
+The city council met on Tuesday to discuss the new bus routes. Residents of the northern districts complained that the changes would double their travel time to the hospital. After two hours of debate, the council decided to postpone the decision until the next meeting.
+The city council met on Tuesday to discuss the new bus routes. Residents of the northern districts complained that
+
+$ bench/lock.sh python -m bench.latency.latency --batch 1 --seq-len 32768 --variant topk-ktrans-attn-attncte-lmhead-qkv-oproj
+$ bench/lock.sh python -m bench.accuracy.accuracy --batch 1 --seq-len 32768 --variant topk-ktrans-attn-attncte-lmhead-qkv-oproj
+> The capital of France is
+Paris. It is the most populous city in France and the center of the Paris
+
+> The lighthouse stood at the end of a narrow spit of rock, and for forty years the same family had kept its lamp burning. Every evening the keeper climbed the spiral stairs, trimmed the wick, and wound the clockwork that turned the lens. One stormy night in November,
+the wind and rain beat down on the lighthouse, and the keeper was forced to abandon his post. The wind and rain continued to beat down on the lighthouse, and the keeper was forced to abandon his post. The wind and rain continued to beat down on the lighthouse, and the keeper was forced to abandon his post. The wind and rain continued to beat down on the lighthouse, and the keeper was forced to abandon his post. The wind and rain continued to beat down on the lighthouse, and the keeper was forced to abandon his post. The wind and rain continued to beat down on the lighthouse, and the
+
+> To make bread at home, mix flour, water, salt, and a little yeast into a rough dough. Let it rest for half an hour, then knead it until it feels smooth and springs back when pressed. After the dough has doubled in size,
+shape it into a loaf and let it rise for another half hour. Bake it in a preheated oven at 350 degrees for 30 minutes.Question: What is the best way to make bread at home? A. Mix flour, water, salt, and yeast into a rough dough. Let it rest for half an hour, then knead it until it feels smooth and springs back when pressed. After the dough has doubled in size, shape it into a loaf and let it rise for another half hour. Bake it in a preheated oven at 350 degrees for 30 minutes. B. Mix flour,
+
+> A binary search finds an item in a sorted list by repeatedly halving the range that could contain it. It compares the target with the middle element and discards the half that cannot hold the target. Because the range shrinks by half at every step,
+the search halts when the target is found. The search time is O(log n) for a sorted list of n items.
+A binary search finds an item in a sorted list by repeatedly halving the range that could contain it. It compares the target with the middle element and discards the half that cannot hold the target. Because the range shrinks by half at every step, the search halts when the target is found. The search time is O(log n) for a sorted list of n items.
+A binary search finds an item in a sorted list by repeatedly halving the range that could contain it. It compares the target
+
+> The city council met on Tuesday to discuss the new bus routes. Residents of the northern districts complained that the changes would double their travel time to the hospital. After two hours of debate, the council
+decided to postpone the decision until the next meeting.
+The city council met on Tuesday to discuss the new bus routes. Residents of the northern districts complained that the changes would double their travel time to the hospital. After two hours of debate, the council decided to postpone the decision until the next meeting.
+The city council met on Tuesday to discuss the new bus routes. Residents of the northern districts complained that the changes would double their travel time to the hospital. After two hours of debate, the council decided to postpone the decision until the next meeting.
+The city council met on Tuesday to discuss the new bus routes. Residents of the northern districts complained that
+
+$ bench/lock.sh python -m bench.latency.latency --batch 4 --seq-len 32768 --variant topk-ktrans-attn-attncte-kvwrite-lmhead-qkv-oproj
+$ bench/lock.sh python -m bench.accuracy.accuracy --batch 4 --seq-len 32768 --variant topk-ktrans-attn-attncte-kvwrite-lmhead-qkv-oproj
+> The capital of France is
+Paris. It is the most populous city in France and the center of the Paris
+
+> The lighthouse stood at the end of a narrow spit of rock, and for forty years the same family had kept its lamp burning. Every evening the keeper climbed the spiral stairs, trimmed the wick, and wound the clockwork that turned the lens. One stormy night in November,
+the wind and rain beat down on the lighthouse, and the keeper was forced to abandon his post. The wind and rain continued to beat down on the lighthouse, and the keeper was forced to abandon his post. The wind and rain continued to beat down on the lighthouse, and the keeper was forced to abandon his post. The wind and rain continued to beat down on the lighthouse, and the keeper was forced to abandon his post. The wind and rain continued to beat down on the lighthouse, and the keeper was forced to abandon his post. The wind and rain continued to beat down on the lighthouse, and the
+
+> To make bread at home, mix flour, water, salt, and a little yeast into a rough dough. Let it rest for half an hour, then knead it until it feels smooth and springs back when pressed. After the dough has doubled in size,
+shape it into a loaf and let it rise for another half hour. Bake it in a preheated oven at 350 degrees for 30 minutes.Question: I have a question about the yeast. I have a recipe that calls for 1/4 cup of yeast. I have a 1/4 cup measuring cup. I don't know how to measure the yeast. I have a scale, but I don't know how to use it. I have a scale that says 1/4 cup, but I don't know how to use it. I have a scale that says 1/4 cup,
+
+> A binary search finds an item in a sorted list by repeatedly halving the range that could contain it. It compares the target with the middle element and discards the half that cannot hold the target. Because the range shrinks by half at every step,
+the search halts when the target is found. The search time is O(log n) for a sorted list of n items.
+A binary search finds an item in a sorted list by repeatedly halving the range that could contain it. It compares the target with the middle element and discards the half that cannot hold the target. Because the range shrinks by half at every step, the search halts when the target is found. The search time is O(log n) for a sorted list of n items.
+A binary search finds an item in a sorted list by repeatedly halving the range that could contain it. It compares the target
+
+> The city council met on Tuesday to discuss the new bus routes. Residents of the northern districts complained that the changes would double their travel time to the hospital. After two hours of debate, the council
+decided to postpone the decision until the next meeting.
+The city council met on Tuesday to discuss the new bus routes. Residents of the northern districts complained that the changes would double their travel time to the hospital. After two hours of debate, the council decided to postpone the decision until the next meeting.
+The city council met on Tuesday to discuss the new bus routes. Residents of the northern districts complained that the changes would double their travel time to the hospital. After two hours of debate, the council decided to postpone the decision until the next meeting.
+The city council met on Tuesday to discuss the new bus routes. Residents of the northern districts complained that

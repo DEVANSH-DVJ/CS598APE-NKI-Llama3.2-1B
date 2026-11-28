@@ -23,7 +23,7 @@ It compares three configurations, each named by a variant (see [Variants](#varia
 | `bench/accuracy/` | the driver that records tokens and checks accuracy                                                         |
 | `bench/profile/`  | drivers that capture, analyze, and attribute profiles, and profile one kernel                              |
 | `bench/plot/`     | the report figures                                                                                         |
-| `results/`        | `latency.csv` and `decode_step.csv`, the tables the figures plot                                           |
+| `results/`        | `latency.csv` and `decode_step.csv`, the tables the figures plot, and `replies.txt`, the 32K replies       |
 | `tests/`          | kernel tests against PyTorch, in the simulator or on a NeuronCore                                          |
 | `docker/`         | CPU image with the NKI simulator, for machines without a Neuron device                                     |
 | `format/`         | the formatter and linter script                                                                            |
@@ -243,3 +243,8 @@ python -m bench.profile.analyze $DATA_DIR/profiles/b<batch>_s<seq_len>_tp2_<vari
 | `v2`    | `topk-ktrans-attn` | commit `3244970`                    |
 | `v3`    | `topk-ktrans-attn` | commit `fb3102a`                    |
 | `v4`    | `topk-ktrans-attn` | commit `bb5df8f`, as in this tree   |
+
+### `results/replies.txt`
+
+- `replies.txt`: the greedy replies of each configuration at batch sizes 1 and 4 and 32K, after the commands that produced them.
+  - The France reply is the `france_continuation` of `latency.py`, and the four text prompts are those of `accuracy.py`.

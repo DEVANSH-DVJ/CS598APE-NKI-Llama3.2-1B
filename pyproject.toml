@@ -10,3 +10,5 @@ select = ['E', 'F', 'W', 'I']
 [tool.pytest.ini_options]
 testpaths = ['tests']
 pythonpath = ['.']
+markers = ['slow: the full model in the simulator, minutes']
+addopts = "-m 'not slow'"

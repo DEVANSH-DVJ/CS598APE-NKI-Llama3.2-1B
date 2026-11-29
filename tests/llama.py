@@ -1,4 +1,4 @@
-# Llama 3.2 1B in plain PyTorch, the reference for the composite and layer tests.
+# Llama 3.2 1B in plain PyTorch, reference for composite and layer tests.
 import torch
 import torch.nn.functional as F
 

@@ -190,7 +190,7 @@ def test_decode_with_model_kernels_matches_reference(monkeypatch):
     top = ref_lg.topk(2)
     gap = top.values[..., 0] - top.values[..., 1]
     tok = ker_tok[:, 1:]
-    # the reference's top token, or its second where the top-two gap is within 2 * err
+    # top token, or second if the top-two gap <= 2 * err
     tie = (gap <= 2 * err) & (tok == top.indices[..., 1])
     for b, (text, _) in enumerate(PROMPTS):
         print(f'--- prompt {b}, max logit error {err[b].max():.4f}\n{text}')

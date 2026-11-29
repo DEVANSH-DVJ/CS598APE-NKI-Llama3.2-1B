@@ -1,4 +1,3 @@
-# Row reduction kernels against NumPy.
 import ml_dtypes
 import numpy as np
 import pytest

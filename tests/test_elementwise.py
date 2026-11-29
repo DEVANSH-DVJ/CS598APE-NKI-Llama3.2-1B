@@ -1,4 +1,3 @@
-# Elementwise kernels against NumPy.
 import ml_dtypes
 import nki.language as nl
 import numpy as np

@@ -1,4 +1,3 @@
-# Indexed read and write kernels against NumPy.
 import ml_dtypes
 import numpy as np
 import pytest

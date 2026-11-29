@@ -1,4 +1,3 @@
-# Matmul kernel against NumPy.
 import ml_dtypes
 import numpy as np
 import pytest
@@ -7,7 +6,7 @@ from kernels.ops.matmul import matmul
 from tests import device
 from tests.device import f32, normal
 
-# (M, K, N): one tile, two per axis, short, past, two plus an edge
+# (M, K, N): one tile, two per axis, short, past, edge
 SHAPES = [(128, 128, 512), (256, 1024, 1024), (127, 511, 513), (129, 513, 511), (257, 1025, 1025)]
 TOL = 2**-7  # BF16 output, per element
 

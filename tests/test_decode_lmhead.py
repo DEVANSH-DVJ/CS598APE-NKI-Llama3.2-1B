@@ -26,7 +26,7 @@ def test_decode_lmhead_matches_reference(B):
     np.testing.assert_array_equal(idx % 128, np.broadcast_to(np.arange(128), (B, 128)))
     np.testing.assert_allclose(np.take_along_axis(ref, idx, 1), part_max, rtol=TOL, atol=TOL)
 
-    # rank 1 holds the same rows plus one: its argmax wins, offset by V
+    # rank 1: same rows plus one, its argmax wins offset by V
     parts = torch.from_numpy(np.ascontiguousarray(out.transpose(1, 0, 2)).reshape(B, 256))
     higher = parts.clone().reshape(B, 128, 2)
     higher[:, :, 0] += 1

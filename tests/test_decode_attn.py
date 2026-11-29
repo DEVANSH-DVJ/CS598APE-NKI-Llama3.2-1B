@@ -1,10 +1,11 @@
 # Decode attention kernel against an FP32 NumPy reference.
+import functools
+
 import numpy as np
 import pytest
 import torch
 
-from kernels.model import decode_attn
-from kernels.model.decode_attn import decode_attn as kernel
+from kernels.model import decode_attn, decode_attn_v2, decode_attn_v3
 from tests import device
 from tests.device import rounded
 
@@ -29,8 +30,7 @@ def reference(q, k, v, kt_cache, v_cache, lens):
     return out
 
 
-def kernel_via_run(*args):
-    # decode_attn launched through device.run
+def kernel_via_run(*args, kernel=decode_attn.decode_attn):
     outs = device.run(kernel, *(device.to_numpy(a) for a in args))
     return tuple(torch.from_numpy(o) for o in outs)
 
@@ -46,7 +46,10 @@ def kernel_via_run(*args):
     ],
     ids=['b1-1k', 'b4-1k', 'b1-8k', 'b4-8k', 'b1-32k'],
 )
-def test_decode_attn_matches_reference(S, lens, monkeypatch):
+@pytest.mark.parametrize(
+    'mod', [decode_attn_v2, decode_attn_v3, decode_attn], ids=['v2', 'v3', 'v4']
+)
+def test_decode_attn_matches_reference(mod, S, lens, monkeypatch):
     B = len(lens)
     rng = np.random.default_rng(0)
     q = rounded(rng.standard_normal((B, KVH * GROUP, D)) * 2)
@@ -59,9 +62,11 @@ def test_decode_attn_matches_reference(S, lens, monkeypatch):
         kt_cache[b, :, :, n:] = 50.0
         v_cache[b, :, n:] = 1e3
 
-    monkeypatch.setattr(decode_attn, 'decode_attn', kernel_via_run)
+    monkeypatch.setattr(
+        mod, 'decode_attn', functools.partial(kernel_via_run, kernel=mod.decode_attn)
+    )
     Q, K, V, KT, VC = (torch.from_numpy(a).to(torch.bfloat16) for a in (q, k, v, kt_cache, v_cache))
-    out = decode_attn.decode_attn_torch(
+    out = mod.decode_attn_torch(
         Q[:, :, None], K[:, :, None], V[:, :, None], KT, VC, torch.tensor(lens)
     )
     ref = reference(q, k, v, kt_cache, v_cache, lens)

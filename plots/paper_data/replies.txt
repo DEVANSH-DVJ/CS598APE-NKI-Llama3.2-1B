@@ -1,7 +1,6 @@
-Replies at 32K, the random-token prompts of accuracy.py omitted as not text.
+Greedy replies at context length 32K.
 
-$ bench/lock.sh python -m bench.latency.latency --batch 1 --seq-len 32768 --variant baseline
-$ bench/lock.sh python -m bench.accuracy.accuracy --batch 1 --seq-len 32768 --variant baseline
+== nxdi-default batch 1 context 32768
 > The capital of France is
 Paris, and it is the most visited city in the world. It is a
 
@@ -22,8 +21,7 @@ The city council met on Tuesday to discuss the new bus routes. Residents of the 
 The city council met on Tuesday to discuss the new bus routes. Residents of the northern districts complained that the changes would double their travel time to the hospital. After two hours of debate, the council decided to postpone the decision until the next meeting.
 The city council met on Tuesday to discuss the new bus routes. Residents of the northern districts complained that
 
-$ bench/lock.sh python -m bench.latency.latency --batch 4 --seq-len 32768 --variant baseline
-$ bench/lock.sh python -m bench.accuracy.accuracy --batch 4 --seq-len 32768 --variant baseline
+== nxdi-default batch 4 context 32768
 > The capital of France is
 Paris. It is the most visited city in the world. It is also the
 
@@ -44,8 +42,7 @@ The city council met on Tuesday to discuss the new bus routes. Residents of the 
 The city council met on Tuesday to discuss the new bus routes. Residents of the northern districts complained that the changes would double their travel time to the hospital. After two hours of debate, the council decided to postpone the decision until the next meeting.
 The city council met on Tuesday to discuss the new bus routes. Residents of the northern districts complained that
 
-$ bench/lock.sh python -m bench.latency.latency --batch 1 --seq-len 32768 --variant topk-ktrans
-$ bench/lock.sh python -m bench.accuracy.accuracy --batch 1 --seq-len 32768 --variant topk-ktrans
+== nxdi-tuned batch 1 context 32768
 > The capital of France is
 Paris. The city is located in the north of the country. The city is
 
@@ -66,8 +63,7 @@ The city council met on Tuesday to discuss the new bus routes. Residents of the 
 The city council met on Tuesday to discuss the new bus routes. Residents of the northern districts complained that the changes would double their travel time to the hospital. After two hours of debate, the council decided to postpone the decision until the next meeting.
 The city council met on Tuesday to discuss the new bus routes. Residents of the northern districts complained that
 
-$ bench/lock.sh python -m bench.latency.latency --batch 4 --seq-len 32768 --variant topk-ktrans
-$ bench/lock.sh python -m bench.accuracy.accuracy --batch 4 --seq-len 32768 --variant topk-ktrans
+== nxdi-tuned batch 4 context 32768
 > The capital of France is
 Paris. The city is located in the north of the country. The city is
 
@@ -88,8 +84,7 @@ The city council met on Tuesday to discuss the new bus routes. Residents of the 
 The city council met on Tuesday to discuss the new bus routes. Residents of the northern districts complained that the changes would double their travel time to the hospital. After two hours of debate, the council decided to postpone the decision until the next meeting.
 The city council met on Tuesday to discuss the new bus routes. Residents of the northern districts complained that
 
-$ bench/lock.sh python -m bench.latency.latency --batch 1 --seq-len 32768 --variant topk-ktrans-attn-attncte-lmhead-qkv-oproj
-$ bench/lock.sh python -m bench.accuracy.accuracy --batch 1 --seq-len 32768 --variant topk-ktrans-attn-attncte-lmhead-qkv-oproj
+== ours batch 1 context 32768
 > The capital of France is
 Paris. It is the most populous city in France and the center of the Paris
 
@@ -110,8 +105,7 @@ The city council met on Tuesday to discuss the new bus routes. Residents of the 
 The city council met on Tuesday to discuss the new bus routes. Residents of the northern districts complained that the changes would double their travel time to the hospital. After two hours of debate, the council decided to postpone the decision until the next meeting.
 The city council met on Tuesday to discuss the new bus routes. Residents of the northern districts complained that
 
-$ bench/lock.sh python -m bench.latency.latency --batch 4 --seq-len 32768 --variant topk-ktrans-attn-attncte-kvwrite-lmhead-qkv-oproj
-$ bench/lock.sh python -m bench.accuracy.accuracy --batch 4 --seq-len 32768 --variant topk-ktrans-attn-attncte-kvwrite-lmhead-qkv-oproj
+== ours batch 4 context 32768
 > The capital of France is
 Paris. It is the most populous city in France and the center of the Paris
 

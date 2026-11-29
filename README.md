@@ -48,12 +48,12 @@ source bench/env.sh
 
 Four parts, run in order, each after the setup of its machine.
 
-| Part                        | Machine                               | Checks                                                       |
-| --------------------------- | ------------------------------------- | ------------------------------------------------------------ |
-| 1. Kick the tires           | x86, then the instance                | the setup, one kernel test, the figures from `results/`      |
-| 2. Kernels in the simulator | x86                                   | every kernel against PyTorch, greedy decode with our kernels |
-| 3. Main numbers             | the instance                          | hardware tests, latency, accuracy, decode step time          |
-| 4. Other runs               | the instance, a large-memory x86 host | 32K cells, off-device compiles, per-kernel profiles          |
+| Part                        | Machine                               | Checks                                                                   |
+| --------------------------- | ------------------------------------- | ------------------------------------------------------------------------ |
+| 1. Kick the tires           | x86, then the instance                | the setup, one kernel test, the figures from `results/`                  |
+| 2. Kernels in the simulator | x86                                   | every kernel against PyTorch, greedy decode with our kernels             |
+| 3. Key results on trn1      | the instance                          | latency and accuracy at batch 1, `seq_len` 1024, one decode step profile |
+| 4. Other runs               | the instance, a large-memory x86 host | hardware tests, every cell, off-device compiles, kernel profiles         |
 
 - Each driver runs after `source bench/env.sh`, under `bench/lock.sh` when it uses a NeuronCore.
 
@@ -82,16 +82,13 @@ python -m bench.plot.plot figures
 - `python -m pytest -q`: every test but `slow`, with `test_nxdi_topk.py` skipped for lack of a device.
 - `slow`: greedy decode with our kernels against PyTorch, skipped unless `data/models/Llama-3.2-1B` exists.
 
-### 3. Main numbers
+### 3. Key results on trn1
 
 ```bash
-bench/lock.sh python -m pytest -q
-bench/latency/sweep.sh 1 1024 baseline topk topk-ktrans topk-ktrans-attn-attncte-lmhead-qkv-oproj
+bench/latency/sweep.sh 1 1024 baseline topk-ktrans topk-ktrans-attn-attncte-lmhead-qkv-oproj
 ```
 
-- `bench/lock.sh python -m pytest -q`: the same tests on a NeuronCore.
 - `sweep.sh <batch> <seq_len> <variant>...`: one row per variant in `results/latency.csv`, replacing the row of the same tag and `compiled_by`.
-  - Repeat it at batch 1 and 4 and at `seq_len` 1024, 2048, 4096, 8192, and 16384.
   - A missing build is compiled into `$DATA_DIR/cache/compiled/<tag>`.
 
 ```bash
@@ -105,11 +102,10 @@ python -m bench.accuracy.accuracy --compare b1_s1024_g128_tp2_cpu b1_s1024_g128_
 - `--compare` exit code: 0 pass, 1 fail, 2 short (under 8 steps compared).
 
 ```bash
-bench/lock.sh python -m bench.profile.capture --batch <batch> --seq-len 8192 --variant <variant>
-python -m bench.profile.analyze $DATA_DIR/profiles/b<batch>_s8192_tp2_<variant>
+bench/lock.sh python -m bench.profile.capture --batch 1 --seq-len 8192 --variant topk-ktrans-attn
+python -m bench.profile.analyze $DATA_DIR/profiles/b1_s8192_tp2_topk-ktrans-attn
 ```
 
-- Run it at batch 1 and 4 with `topk-ktrans` and `topk-ktrans-attn`.
 - `results/decode_step.csv`: `step_median_ms` is `later_exec_median_us` / 1000 of the `decode` row of `engines.csv`.
   - Version `tuned` uses `topk-ktrans`, and `v2`, `v3`, `v4` use `topk-ktrans-attn`.
   - Only `tuned` and `v4` reproduce from this tree.
@@ -120,8 +116,14 @@ python -m bench.plot.plot figures
 
 ### 4. Other runs
 
-- 32K: `sweep.sh` at `seq_len` 32768 and `capture.py` at `--seq-len 32768`, for the 32K cells of `latency.csv` and `decode_step.csv`.
-  - At batch 4, our variant for `sweep.sh` is `topk-ktrans-attn-attncte-kvwrite-lmhead-qkv-oproj`.
+```bash
+bench/lock.sh python -m pytest -q
+```
+
+- `bench/lock.sh python -m pytest -q`: the Part 2 tests on a NeuronCore, `test_nxdi_topk.py` included, over an hour.
+- Full sweep: `sweep.sh` with `topk` added, at batch 1 and 4 and at `seq_len` 1024, 2048, 4096, 8192, 16384, and 32768.
+  - At batch 4 and 32K, our variant is `topk-ktrans-attn-attncte-kvwrite-lmhead-qkv-oproj`.
+- Decode step: `capture.py` and `analyze.py` at batch 1 and 4 and `--seq-len` 8192 and 32768, with `topk-ktrans` and `topk-ktrans-attn`.
   - A 32K profile needs a large-memory host for `analyze.py`.
 
 ```bash

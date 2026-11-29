@@ -1,0 +1,17 @@
+The capital of France is
+
+The lighthouse stood at the end of a narrow spit of rock, and for forty years the same family had kept its lamp burning.
+Every evening the keeper climbed the spiral stairs, trimmed the wick, and wound the clockwork that turned the lens.
+One stormy night in November,
+
+To make bread at home, mix flour, water, salt, and a little yeast into a rough dough.
+Let it rest for half an hour, then knead it until it feels smooth and springs back when pressed.
+After the dough has doubled in size,
+
+A binary search finds an item in a sorted list by repeatedly halving the range that could contain it.
+It compares the target with the middle element and discards the half that cannot hold the target.
+Because the range shrinks by half at every step,
+
+The city council met on Tuesday to discuss the new bus routes.
+Residents of the northern districts complained that the changes would double their travel time to the hospital.
+After two hours of debate, the council

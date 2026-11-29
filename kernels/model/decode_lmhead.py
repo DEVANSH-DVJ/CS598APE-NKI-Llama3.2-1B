@@ -23,7 +23,7 @@ def decode_lmhead(xt, w):
     for k in nl.static_range(KH):
         nisa.dma_copy(dst=xs[:, k, :], src=xt[k * 128 : (k + 1) * 128, :])
 
-    # logits (p, t, b) = vocab t*128 + p, one block of C columns per load
+    # logits (p, t, b) = vocab t*128 + p, C columns per load
     lg = nl.ndarray((128, NT, B), dtype=nl.float32, buffer=nl.sbuf)
     for c in nl.static_range((V + C - 1) // C):
         n0 = c * C

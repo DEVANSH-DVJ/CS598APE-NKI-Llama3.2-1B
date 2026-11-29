@@ -73,7 +73,7 @@ def decode_qkv(x, xg, wq, wk, wv, cos, sin):
             dst=xn[:, :, b], data=gx[:, b, :], op0=nl.multiply, operand0=rstd[:, b : b + 1]
         )
 
-    # projections: output column n on partition n % 128, column t*B + b of tile t
+    # projections: n on partition n % 128, column t*B + b
     rs = []
     for i in nl.static_range(3):
         T = tiles[i]
@@ -89,7 +89,7 @@ def decode_qkv(x, xg, wq, wk, wv, cos, sin):
         nisa.tensor_copy(dst=r, src=ps)
         rs.append(r)
 
-    # RoPE on q and k: r * cos + partner(r) * sin, the sign folded into sin
+    # RoPE: r * cos + partner(r) * sin, sign in sin
     for i in nl.static_range(2):
         T, r = tiles[i], rs[i]
         pp = nl.ndarray((128, T * B), dtype=nl.float32, buffer=nl.psum)
@@ -102,7 +102,7 @@ def decode_qkv(x, xg, wq, wk, wv, cos, sin):
         nisa.tensor_tensor(dst=e, data1=a, data2=c, op=nl.add)
         rs[i] = e
 
-    # transpose each tile to rows [B, 128], four per PSUM bank, then one store per output
+    # transpose tiles to [B, 128] rows, one store per output
     for i in nl.static_range(3):
         T, r = tiles[i], rs[i]
         o = nl.ndarray((B, T * 128), dtype=x.dtype, buffer=nl.sbuf)

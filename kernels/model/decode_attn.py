@@ -1,4 +1,4 @@
-# Decode attention over a transposed K cache, per KV-head pair.
+# Decode attention v4 over a transposed K cache, per KV-head pair.
 import nki
 import nki.isa as nisa
 import nki.language as nl
@@ -25,12 +25,12 @@ def decode_attn(q, kt, vr, lens):
     nisa.memset(dst=ones_bf, value=1.0)
     ones_row = nl.ndarray((1, 128), dtype=nl.float32, buffer=nl.sbuf)
     nisa.memset(dst=ones_row, value=1.0)
-    # sel[k, p*8 + gi*4 + h] = 1 at k = gi*16 + p*8 + gi*4 + h
+    # sel[k, j] = 1 at k = gi*16 + j, j = p*8 + gi*4 + h
     sidx = nl.ndarray((32, NP * 8), dtype=nl.int32, buffer=nl.sbuf)
     nisa.iota(dst=sidx, pattern=[[-8, NP], [-20, 2], [-1, 4]], offset=0, channel_multiplier=1)
     sel = nl.ndarray((32, NP * 8), dtype=q.dtype, buffer=nl.sbuf)
     nisa.tensor_scalar(dst=sel, data=sidx, op0=nl.equal, operand0=0)
-    # score (f, (c*L + j)*8 + gi*4 + h) is token c*TC + f*L + j
+    # idx: token c*TC + f*L + j of each score
     idx = nl.ndarray((128, NC * W), dtype=nl.int32, buffer=nl.sbuf)
     nisa.iota(dst=idx, pattern=[[TC, NC], [1, L], [0, 8]], offset=0, channel_multiplier=L)
 

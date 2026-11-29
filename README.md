@@ -27,9 +27,8 @@ source ~/venv/bin/activate
 source bench/env.sh
 ```
 
-- `DATA_DIR`: holds weights, builds, caches, and logs, `$HOME` by default, set before `source bench/env.sh`.
-- `$DATA_DIR/models/Llama-3.2-1B`: the model every driver loads.
-  - Download the gated Hugging Face checkpoint `meta-llama/Llama-3.2-1B` into it, once access is granted.
+- `DATA_DIR`: holds weights, builds, caches, and logs, `$HOME` by default, set before `./setup.sh` and `source bench/env.sh`.
+- `setup.sh <venv dir>`: makes the venv and downloads the model into `$DATA_DIR/models/Llama-3.2-1B`.
 - `bench/lock.sh <cmd>`: runs a command once no process holds a NeuronCore.
 
 ### On any x86 machine
@@ -76,6 +75,7 @@ python -m bench.plot.plot figures
 
 ```bash
 ./docker/run.sh "python -m pytest -q"
+./docker/run.sh "hf download unsloth/Llama-3.2-1B --local-dir data/models/Llama-3.2-1B"
 ./docker/run.sh "DATA_DIR=/repo/data python -m pytest -q -m slow"
 ```
 

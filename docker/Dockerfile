@@ -13,7 +13,7 @@ RUN python3 -m venv $VIRTUAL_ENV && \
   pip install --no-cache-dir torch==2.9.0+cpu --index-url https://download.pytorch.org/whl/cpu && \
   pip install --no-cache-dir --extra-index-url https://pip.repos.neuron.amazonaws.com \
     nki==0.6.0 numpy==2.2.6 ml-dtypes==0.6.0 && \
-  pip install --no-cache-dir pytest==8.4.2 ruff==0.17.0
+  pip install --no-cache-dir pytest==8.4.2 ruff==0.17.0 huggingface_hub==0.36.2
 
 # simulate the trn1 NeuronCore generation
 ENV NEURON_PLATFORM_TARGET_OVERRIDE=trn1

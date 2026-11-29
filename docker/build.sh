@@ -1,8 +1,8 @@
 #!/bin/bash
-# Build the simulator image, or replace it with --rebuild.
+# Build the image, or replace it with --rebuild.
 set -euo pipefail
-IMAGE=cs598ape-nki-sim:latest
-cd "$(dirname "$0")"
+IMAGE=cs598ape-nki-llama3.2-1b:latest
+cd "$(dirname "$0")/.."
 
 # keep an existing image unless --rebuild
 if docker image inspect "$IMAGE" > /dev/null 2>&1 && [ "${1:-}" != --rebuild ]; then
@@ -10,5 +10,5 @@ if docker image inspect "$IMAGE" > /dev/null 2>&1 && [ "${1:-}" != --rebuild ]; 
   exit 0
 fi
 
-# build the image
-docker build -t "$IMAGE" .
+# build the image, repo root as context
+docker build -f docker/Dockerfile -t "$IMAGE" .
